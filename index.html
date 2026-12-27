@@ -5,13 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="color-scheme" content="dark light" />
-  <title>Unheard — All songs deserve lyrics.</title>
+  <title>Unwritten — All songs deserve lyrics.</title>
 
-  <!-- Adaptive Browser-Theme Favicon (Dark & Light Browser UI aware) -->
+  <!-- Adaptive Browser-Theme Favicon (Star Mark) -->
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
-  <link rel="icon" type="image/svg+xml" href="assets/brand/icon-black.svg" media="(prefers-color-scheme: light)" />
-  <link rel="icon" type="image/svg+xml" href="assets/brand/icon-white.svg" media="(prefers-color-scheme: dark)" />
-  <link rel="apple-touch-icon" href="assets/brand/unheard-icon-mono.png" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -26,7 +23,7 @@
 
   <style>
     /* =========================================================================
-       1. LOCAL CURATED TYPOGRAPHY (v2.1.1)
+       1. LOCAL CURATED TYPOGRAPHY (Unwritten IV)
        - Another Typewriter : Titles & Editorial Headlines
        - JetBrains Mono     : Subtitles, Tags, Accents, Badges & Timestamps
        - Plus Jakarta Sans  : Core Interface & Lyric Editing
@@ -351,24 +348,6 @@
       opacity: 0.48;
     }
 
-    /* Star-Guitar active state */
-    .star-guitar-mark {
-      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .brand-lockup:hover .star-guitar-mark {
-      transform: rotate(-8deg) scale(1.05);
-    }
-
-    .star-guitar-mark.is-pulsing {
-      animation: starPulse 1.8s ease-in-out infinite;
-    }
-
-    @keyframes starPulse {
-      0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
-      50%      { transform: scale(1.08) rotate(-5deg); opacity: 0.82; }
-    }
-
     /* Acoustic equalizer bars */
     @keyframes eqBounce {
       0%, 100% { transform: scaleY(0.28); }
@@ -415,47 +394,31 @@
   <div class="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-36 lg:pb-10">
 
     <!-- =======================================================================
-         HEADER — Handmade Star-Guitar Identity + Terminal Status Controls
+         HEADER — Unwritten Wordmark Identity + Terminal Status Controls
          ======================================================================= -->
     <header class="flex flex-wrap items-center justify-between gap-4 mb-7">
       <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
         <button
           id="brandLogoBtn"
           type="button"
-          title="Unheard — All songs deserve lyrics."
+          title="Unwritten — All songs deserve lyrics."
           class="brand-lockup text-left flex items-center gap-3.5 sm:gap-4 cursor-pointer focus:outline-none"
         >
           <!-- Editorial Wordmark + Rule + Mono Tagline -->
           <div>
             <h1 class="font-title text-[30px] sm:text-[38px] leading-none text-white select-none">
-              Unheard
+              Unwritten
             </h1>
             <div class="w-full h-[1.5px] bg-white my-1.5"></div>
             <p class="font-mono-accent text-[10.5px] sm:text-xs tracking-tight text-neutral-300">
               All songs deserve lyrics.
             </p>
           </div>
-
-          <!-- Handmade Star-Guitar Vector Mark (v3.1 No AI) -->
-          <svg
-            id="headerStarMark"
-            class="star-guitar-mark w-12 h-12 sm:w-14 sm:h-14 shrink-0 text-white"
-            viewBox="320 296 1360 1360"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <path
-              fill="currentColor"
-              fill-rule="evenodd"
-              d="M 1536.79 337.79 L 1359.50 466.50 L 1389.41 496.41 L 1120.57 763.20 L 1047.94 350.91 L 898.77 843.14 L 361.52 945.75 L 887.56 1087.48 L 1030.65 1616.11 L 1133.84 1076.36 L 1626.42 927.06 L 1213.76 854.24 L 1480.50 587.50 L 1510.48 617.48 L 1639.20 440.20 Z M 979.08 945.92 L 1029.37 996.21 A 30.39 30.39 45.0 0 1 986.40 1039.18 L 936.11 988.89 A 30.39 30.39 45.0 0 1 979.08 945.92 Z M 1046.69 880.54 L 1096.23 930.08 A 31.09 31.09 45.0 0 1 1052.27 974.04 L 1002.73 924.50 A 31.09 31.09 45.0 0 1 1046.69 880.54 Z"
-            />
-          </svg>
         </button>
 
         <!-- Brutalist Version Badge -->
         <span class="font-mono-accent text-xs font-medium px-2.5 py-1 border border-white/60 bg-black text-neutral-200 select-none">
-          v2.1.1
+          IV
         </span>
       </div>
 
@@ -1008,7 +971,7 @@
     <!-- Editorial Terminal Footer -->
     <footer class="mt-9 pt-4 border-t border-white/25 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-400">
       <span class="font-mono-accent">
-        <strong class="text-white">unheard</strong> v2.1.1 — All songs deserve lyrics.
+        <strong class="text-white">Unwritten</strong> IV — All songs deserve lyrics.
       </span>
       <span class="font-mono-accent">
         Crafted with <strong class="text-white">Antigravity</strong>
@@ -1182,7 +1145,7 @@
   </div>
 
   <!-- =========================================================================
-       UNHEARD v2.1.1 APPLICATION ENGINE
+       UNWRITTEN IV APPLICATION ENGINE
        ========================================================================= -->
   <script>
     (() => {
@@ -1227,18 +1190,18 @@
       let savedSecondary = { model: 'none', key: '' };
 
       try {
-        savedIncludeHeaders = localStorage.getItem('unheard_include_headers') === 'true';
+        savedIncludeHeaders = (localStorage.getItem('unwritten_include_headers') ?? localStorage.getItem('unheard_include_headers')) === 'true';
 
-        const rawProfile = localStorage.getItem('unheard_profile') || 'wordsync';
+        const rawProfile = localStorage.getItem('unwritten_profile') || localStorage.getItem('unheard_profile') || 'wordsync';
         if (PROFILES[rawProfile]) {
           savedProfile = rawProfile;
         } else if (rawProfile === 'archivetune') {
           savedProfile = 'wordsync';
         }
 
-        const legacyKey = localStorage.getItem('unheard_gemini_key') || '';
-        const storedPrimary = JSON.parse(localStorage.getItem('unheard_api_primary') || 'null');
-        const storedSecondary = JSON.parse(localStorage.getItem('unheard_api_secondary') || 'null');
+        const legacyKey = localStorage.getItem('unwritten_gemini_key') || localStorage.getItem('unheard_gemini_key') || '';
+        const storedPrimary = JSON.parse(localStorage.getItem('unwritten_api_primary') || localStorage.getItem('unheard_api_primary') || 'null');
+        const storedSecondary = JSON.parse(localStorage.getItem('unwritten_api_secondary') || localStorage.getItem('unheard_api_secondary') || 'null');
 
         if (storedPrimary && typeof storedPrimary === 'object') {
           savedPrimary = {
@@ -1297,7 +1260,6 @@
       // -----------------------------------------------------------------------
       const els = {
         brandLogoBtn: document.getElementById('brandLogoBtn'),
-        headerStarMark: document.getElementById('headerStarMark'),
         ytUrlInput: document.getElementById('ytUrlInput'),
         clearUrlBtn: document.getElementById('clearUrlBtn'),
         attachAudioBtn: document.getElementById('attachAudioBtn'),
@@ -1517,7 +1479,7 @@
       function setProfile(profileKey) {
         if (!PROFILES[profileKey]) return;
         state.profile = profileKey;
-        try { localStorage.setItem('unheard_profile', profileKey); } catch (_) {}
+        try { localStorage.setItem('unwritten_profile', profileKey); } catch (_) {}
 
         els.profileChips.forEach((chip) => {
           const isSelected = chip.dataset.profile === profileKey;
@@ -1715,12 +1677,12 @@
         els.playToggleBtn.style.color = playing ? '#000000' : '#ffffff';
 
         if (playing) {
-          els.headerStarMark.classList.add('is-pulsing');
+          
           if (!state.syncTimer) {
             state.syncTimer = setInterval(syncTick, 40);
           }
         } else {
-          els.headerStarMark.classList.remove('is-pulsing');
+          
           clearInterval(state.syncTimer);
           state.syncTimer = null;
           highlightActiveVerseRow();
@@ -1892,7 +1854,7 @@
             videoId: state.videoId,
             watchUrl,
             headline: 'Local File Preview (file://)',
-            explanation: 'YouTube bloquea su reproductor con Error 153 sin servidor HTTP. Ábrelo desde GitHub Pages / Iniciar Unheard.sh o sube el audio local.'
+            explanation: 'YouTube bloquea su reproductor con Error 153 sin servidor HTTP. Ábrelo desde GitHub Pages / Iniciar Unwritten.sh o sube el audio local.'
           });
           renderTransportReadout();
           return;
@@ -2486,7 +2448,7 @@
           const artist = els.trackArtistInput.value.trim();
           if (title) out.push(`[ti:${title}]`);
           if (artist) out.push(`[ar:${artist}]`);
-          out.push('[by:unheard]');
+          out.push('[by:unwritten]');
         }
 
         state.lyrics.forEach((line, i) => {
@@ -3271,7 +3233,7 @@
         els.generateLoader.classList.remove('hidden');
         els.generateLoader.classList.add('inline-flex');
         els.generateLabel.textContent = 'Listening...';
-        els.headerStarMark.classList.add('is-pulsing');
+        
 
         els.visualLyricsContainer.classList.add('hidden');
         els.rawEditorWrapper.classList.add('hidden');
@@ -3408,7 +3370,7 @@
           els.generateLoader.classList.remove('inline-flex');
           els.generateLabel.textContent = 'Transcribe Track';
           if (!state.isPlaying) {
-            els.headerStarMark.classList.remove('is-pulsing');
+            
           }
           els.loadingPanel.classList.add('hidden');
           els.loadingPanel.classList.remove('flex');
@@ -3688,7 +3650,7 @@
         els.generateBtn.disabled = true;
         els.resyncLyricsLabel.textContent = 'Syncing...';
         els.resyncLyricsIcon.classList.add('animate-spin');
-        els.headerStarMark.classList.add('is-pulsing');
+        
 
         els.visualLyricsContainer.classList.add('hidden');
         els.rawEditorWrapper.classList.add('hidden');
@@ -3785,7 +3747,7 @@
           els.resyncLyricsLabel.textContent = 'Re-Sync AI';
           els.resyncLyricsIcon.classList.remove('animate-spin');
           if (!state.isPlaying) {
-            els.headerStarMark.classList.remove('is-pulsing');
+            
           }
           els.loadingPanel.classList.add('hidden');
           els.loadingPanel.classList.remove('flex');
@@ -3890,7 +3852,7 @@
         }
         const isPlain = PROFILES[state.profile].mode === 'plain';
         const ext = isPlain ? 'txt' : 'lrc';
-        const baseName = (els.trackTitleInput.value.trim() || 'unheard_lyrics')
+        const baseName = (els.trackTitleInput.value.trim() || 'unwritten_lyrics')
           .replace(/[^a-zA-Z0-9áéíóúñÁÉÍÓÚÑ _-]/g, '')
           .trim()
           .replace(/\s+/g, '_')
@@ -3900,12 +3862,12 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `${baseName || 'unheard'}.${ext}`;
+        a.download = `${baseName || 'unwritten'}.${ext}`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast(`Saved: ${baseName || 'unheard'}.${ext}`, 'download');
+        showToast(`Saved: ${baseName || 'unwritten'}.${ext}`, 'download');
       }
 
       // -----------------------------------------------------------------------
@@ -3965,7 +3927,7 @@
       els.metadataToggleBtn.addEventListener('click', () => {
         if (PROFILES[state.profile].mode === 'plain') return;
         state.includeMetadataHeaders = !state.includeMetadataHeaders;
-        try { localStorage.setItem('unheard_include_headers', String(state.includeMetadataHeaders)); } catch (_) {}
+        try { localStorage.setItem('unwritten_include_headers', String(state.includeMetadataHeaders)); } catch (_) {}
         renderMetadataToggleUI();
         els.rawLyricsTextarea.value = buildExportText();
         showToast(
@@ -4131,8 +4093,8 @@
           key: els.secondaryApiKeyInput.value.trim()
         };
         try {
-          localStorage.setItem('unheard_api_primary', JSON.stringify(state.apiPrimary));
-          localStorage.setItem('unheard_api_secondary', JSON.stringify(state.apiSecondary));
+          localStorage.setItem('unwritten_api_primary', JSON.stringify(state.apiPrimary));
+          localStorage.setItem('unwritten_api_secondary', JSON.stringify(state.apiSecondary));
         } catch (_) {}
         updateApiStatusIndicators();
         clearApiError();

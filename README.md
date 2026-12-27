@@ -1,23 +1,21 @@
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/icon-white.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/brand/icon-black.svg" />
-    <img src="assets/brand/unheard-icon.svg" alt="Unheard Star-Guitar Logo" width="112" height="112" />
-  </picture>
+  <img src="assets/brand/Unwritten.gif" alt="Unwritten IV — All songs deserve lyrics." width="420" />
 
-  <h1>Unheard</h1>
+  <h1>Unwritten IV</h1>
   <p><strong><em>All songs deserve lyrics.</em></strong></p>
 
   <p>
-    <a href="https://cho-se.github.io/unheard/"><strong>Abrir Web App (v2.1.1) ↗</strong></a>
+    <a href="https://cho-se.github.io/unwritten/"><strong>Abrir Web App (Unwritten IV) ↗</strong></a>
     &nbsp;·&nbsp;
-    <a href="https://cho-se.github.io/unheard/versions/v2.1.0/">Archivo v2.1.0</a>
+    <a href="https://cho-se.github.io/unwritten/versions/v2.1.1/">Archivo v2.1.1</a>
     &nbsp;·&nbsp;
-    <a href="https://cho-se.github.io/unheard/versions/v2.0/">Archivo v2.0</a>
+    <a href="https://cho-se.github.io/unwritten/versions/v2.1.0/">Archivo v2.1.0</a>
     &nbsp;·&nbsp;
-    <a href="https://cho-se.github.io/unheard/versions/v1.1.0/">Archivo v1.1.0</a>
+    <a href="https://cho-se.github.io/unwritten/versions/v2.0/">Archivo v2.0</a>
     &nbsp;·&nbsp;
-    <a href="https://cho-se.github.io/unheard/versions/v1.0/">Archivo v1.0</a>
+    <a href="https://cho-se.github.io/unwritten/versions/v1.1.0/">Archivo v1.1.0</a>
+    &nbsp;·&nbsp;
+    <a href="https://cho-se.github.io/unwritten/versions/v1.0/">Archivo v1.0</a>
   </p>
 
   <p>
@@ -27,52 +25,40 @@
 
 ---
 
-## ¿Qué es Unheard?
+## ¿Qué es Unwritten?
 
 Los catálogos convencionales de letras cubren la música comercial, pero dejan en silencio miles de canciones independientes, demos caseros, lados B, grabaciones en vivo, música regional o pistas olvidadas que jamás tuvieron letra sincronizada en internet.
 
-**Unheard** parte de una premisa simple —***All songs deserve lyrics.***—: es un estudio web ligero, gratuito y 100 % privado en el navegador que **escucha directamente el audio real de una pista** (desde un enlace de YouTube / YouTube Music o desde un archivo de audio local) usando la comprensión multimodal de **Google Gemini 3.5+** para transcribir y sincronizar cada verso y cada sílaba en formato `.lrc`.
+**Unwritten** *(anteriormente conocido como Unheard)* parte de una premisa simple —***All songs deserve lyrics.***—: es un estudio web ligero, gratuito y 100 % privado en el navegador que **escucha directamente el audio real de una pista** (desde un enlace de YouTube / YouTube Music o desde un archivo de audio local) usando la comprensión multimodal de **Google Gemini 3.5+** para transcribir y sincronizar cada verso y cada sílaba en formato `.lrc`.
 
 ---
 
-## Novedades en `v2.1.1`
+## Novedades en `Unwritten IV` (`v4`)
 
-- **Corrección del error `HTTP 403` en llamadas a la API de Gemini**: Se reemplazó la llamada inicial a `/v1beta/interactions` (que devolvía `403 PERMISSION_DENIED` en claves estándar de Google AI Studio desde navegador) por el endpoint directo `:generateContent` compatible con Gemini 3.5+ (sin parámetros obsoletos `temperature`/`topP`, filtrando bloques `thought` y con reintento automático si un modelo no acepta `thinkingConfig`).
-- **Archivo completo en `versions/`**: Se añadieron [`versions/v2.1.0/`](versions/v2.1.0/index.html) y [`versions/v2.1.1/`](versions/v2.1.1/index.html) junto a `v2.0`, `v1.1.0` y `v1.0`.
-
----
-
-## Novedades en `v2.1.0`
-
-- **Botón `Re-Sync AI` (re-sincronización de tiempos sobre letras editadas)**:
-  - Permite que la IA vuelva a escuchar el audio y **reparta nuevamente los tiempos palabra por palabra, sílabas extendidas y cierres de verso** cuando el usuario haya corregido o editado la letra manualmente, **sin escribir nuevas letras ni alterar una sola palabra o salto de verso del usuario** (con respaldo completo de **Undo** / `Ctrl+Z`).
-- **Eliminación completa del fondo *Ambient Blur***:
-  - Se retiró por completo el sistema *Ambient Blur* para mantener una estética **100 % Neo-Brutalista monocromática pura** y de máximo contraste en todo momento.
-- **Archivo histórico ampliado**: Se conserva [`v2.0`](versions/v2.0/index.html) junto con [`v1.1.0`](versions/v1.1.0/index.html) y [`v1.0`](versions/v1.0/index.html) dentro del repositorio y en GitHub Pages.
+- **Nueva identidad: `Unwritten IV`**:
+  - El proyecto evoluciona de *Unheard* a **Unwritten** manteniendo su lema original *"All songs deserve lyrics."* y su estética **Neo-Brutalista monocromática**.
+  - **Nuevo favicon estrella**: una estrella minimalista sucesora de la guitarra, exclusiva para el favicon del navegador (adaptativa a tema claro y oscuro).
+  - **Cabecera tipográfica limpia**: dentro de la aplicación, el logotipo pasa a ser únicamente el título **Unwritten** separado por una línea horizontal de su lema *"All songs deserve lyrics."*, sin icono de guitarra.
+  - **Salto a la versión IV (4)**: se omite deliberadamente el número 3 como parte de la hoja de ruta del proyecto.
+  - **Animación de repositorio (`Unwritten.gif`)**: nueva identidad animada exclusiva para el repositorio de GitHub.
+- **Migración transparente**: las configuraciones y claves guardadas en `localStorage` desde *Unheard* se migran automáticamente a `unwritten_*`.
 
 ---
 
-## Novedades en `v2.0`
+## Historial de versiones anteriores (Unheard)
 
-- **Nueva identidad artesanal (100 % hecha sin IA)**:
-  - Nuevo isotipo **Star-Guitar** diseñado a mano por **cho-se**, fusionando una guitarra con la estrella que simboliza la transcripción acústica mediante Gemini / IA, acompañado del nuevo lema *"All songs deserve lyrics."*
-  - **Favicon e iconografía SVG adaptativos**: cambian automáticamente entre blanco y negro según el tema claro u oscuro del navegador y de GitHub (`prefers-color-scheme`) para nunca perder contraste.
-- **Rediseño Neo-Brutalista Monocromático + Terminal Editorial**:
-  - Interfaz de alto contraste con bordes rectos (`0px`), sombras sólidas desplazadas y controles tipo estudio/terminal.
-  - **Sistema tipográfico local curado**:
-    - `Another Typewriter` para titulares editoriales y cabecera.
-    - `JetBrains Mono` (Variable + Italic) para subtítulos, etiquetas, acentos, medidores y marcas de tiempo.
-    - `Plus Jakarta Sans` (Variable + Italic) para controles de interfaz y edición cómoda de letras.
-- **Dynamic Ambient Blur (estilo *Better Lyrics*)** *(eliminado en `v2.1.0`, conservado en [`versions/v2.0/`](versions/v2.0/index.html))*:
-  - Fondo reactivo fijo detrás del estudio que extrae la miniatura mediana (`mqdefault.jpg`) del video de YouTube activo en dos capas `120vmax` girando en sentidos opuestos (`45s` y `60s`) con mezcla `screen`, viñeta radial oscura de contraste, *crossfade* suave de `1s` entre canciones y retorno limpio a negro neutro si no hay video o el ID falla.
-- **Motor acústico Word-Sync v2.0**:
-  - **Cadencia vocal real no uniforme**: prompt e inferencia con razonamiento activo para medir el ataque acústico real de cada palabra a lo largo de todo el verso en lugar de espaciar palabras uniformemente al inicio.
-  - **Estiramiento silábico intra-palabra (melismas)**: soporte nativo en prompt, parser, monitor karaoke, inspector visual y exportador para vocales alargadas dentro de una misma palabra sin espacios intermedios (por ejemplo, `<00:20.00>am<00:20.05>o<00:21.00>r` renderiza la palabra única **`amor`** alterando únicamente la duración de la `o`).
-  - **Cierre obligatorio de verso (`<mm:ss.xx>`)**: cada línea cierra explícitamente cuando termina de sonar su última palabra (ej. `... <01:13.11> importarme <01:13.90>`), evitando que la última palabra quede encendida durante solos o puentes instrumentales largos.
-- **Actualización a Gemini 3.5 y variantes**:
-  - Soporte nativo para `gemini-3.5-flash-lite`, `gemini-3.6-flash` (sucesor activo de `3.5 Flash`), `gemini-3.5-flash`, `gemini-3.8-flash` y la familia `gemini-4` sobre la nueva **Interactions API** (con respaldo automático y eliminación de parámetros de muestreo obsoletos).
-- **Corrección de autocompletado de metadatos**: limpiar o reemplazar un enlace de YouTube ahora restablece y actualiza inmediatamente `Track Title` y `Artist` con los datos del nuevo enlace.
-- **Archivo histórico completo**: tanto [`v1.0`](versions/v1.0/index.html) como [`v1.1.0`](versions/v1.1.0/index.html) permanecen disponibles dentro del repositorio y en GitHub Pages.
+### `v2.1.1`
+- **Corrección del error `HTTP 403` en llamadas a la API de Gemini**: reemplazo de `/v1beta/interactions` por `:generateContent` compatible con Gemini 3.5+ (filtrando bloques `thought` y con reintento automático si un modelo no acepta `thinkingConfig`).
+- **Archivo completo en `versions/`**: preservación de [`versions/v2.1.0/`](versions/v2.1.0/index.html) y [`versions/v2.1.1/`](versions/v2.1.1/index.html).
+
+### `v2.1.0`
+- **Botón `Re-Sync AI`**: re-sincronización de tiempos palabra por palabra, sílabas extendidas y cierres de verso sobre letras editadas manualmente sin alterar el texto del usuario (con respaldo **Undo** / `Ctrl+Z`).
+- **Estética Neo-Brutalista pura**: eliminación completa del fondo *Ambient Blur*.
+
+### `v2.0`
+- **Rediseño Neo-Brutalista Monocromático + Terminal Editorial** con tipografías locales (`Another Typewriter`, `JetBrains Mono`, `Plus Jakarta Sans`).
+- **Motor acústico Word-Sync v2.0**: cadencia vocal real no uniforme, estiramiento silábico intra-palabra (melismas) y cierre obligatorio de verso (`<mm:ss.xx>`).
+- **Soporte para Gemini 3.5+ y variantes** y autocompletado instantáneo de metadatos de YouTube.
 
 ---
 
@@ -94,35 +80,32 @@ Los catálogos convencionales de letras cubren la música comercial, pero dejan 
 
 ```text
 .
-├── index.html                  # Estudio principal Unheard v2.1.1 (GitHub Pages)
-├── Iniciar Unheard.sh          # Lanzador HTTP local (evita Error 153 de YouTube)
+├── index.html                  # Estudio principal Unwritten IV (GitHub Pages)
+├── Iniciar Unwritten.sh        # Lanzador HTTP local (evita Error 153 de YouTube)
 ├── README.md                   # Documentación oficial del proyecto
 ├── assets/
-│   ├── brand/                  # Logos artesanales v3.1 (No AI) y favicon adaptativo
-│   │   ├── favicon.svg
-│   │   ├── icon-white.svg
-│   │   ├── icon-black.svg
-│   │   ├── unheard-icon.svg
-│   │   ├── unheard-icon-transparent.png
-│   │   ├── unheard-icon-mono.png
-│   │   └── unheard-lockup-dark.png
+│   ├── brand/                  # Identidad visual Unwritten IV
+│   │   ├── favicon.svg         # Favicon estrella adaptativo
+│   │   └── Unwritten.gif       # Animación exclusiva para GitHub
 │   └── fonts/                  # Tipografías locales (Another Typewriter, JetBrains Mono, Plus Jakarta Sans)
 └── versions/
     ├── v1.0/
-    │   └── index.html          # Versión 1.0 preservada
+    │   └── index.html          # Unheard v1.0 preservada
     ├── v1.1.0/
-    │   └── index.html          # Versión 1.1.0 preservada
+    │   └── index.html          # Unheard v1.1.0 preservada
     ├── v2.0/
-    │   └── index.html          # Versión 2.0 preservada
+    │   └── index.html          # Unheard v2.0 preservada
     ├── v2.1.0/
-    │   └── index.html          # Versión 2.1.0 preservada
-    └── v2.1.1/
-        └── index.html          # Versión 2.1.1 preservada
+    │   └── index.html          # Unheard v2.1.0 preservada
+    ├── v2.1.1/
+    │   └── index.html          # Unheard v2.1.1 preservada
+    └── v4/
+        └── index.html          # Unwritten IV preservada
 ```
 
 ---
 
 ## Créditos
 
-- **Identidad visual v3.1 (logo Star-Guitar y lema sin IA), idea original, curaduría tipográfica y dirección creativa**: [**cho-se**](https://github.com/cho-se).
+- **Identidad visual (No AI), idea original, curaduría tipográfica y dirección creativa**: [**cho-se**](https://github.com/cho-se).
 - **Ingeniería de software, diseño de interfaz Neo-Brutalista y motor acústico**: Creado con **Antigravity** (Google DeepMind).
