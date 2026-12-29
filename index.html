@@ -109,7 +109,7 @@
     body {
       min-height: 100dvh;
       margin: 0;
-      background-color: var(--bg-void);
+      background-color: transparent;
       color: var(--ink-primary);
       font-family: 'Plus Jakarta Sans', 'Noto Sans', 'Noto Sans CJK JP', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
@@ -139,6 +139,231 @@
       background-color: var(--bg-panel);
       border: 1.5px solid var(--line-strong);
       box-shadow: var(--shadow-brutal-lg);
+      transition: background-color 260ms ease, backdrop-filter 260ms ease;
+    }
+
+    body.ambient-active .brutal-panel {
+      background-color: rgba(8, 8, 12, 0.56);
+      backdrop-filter: blur(14px);
+    }
+
+    /* =========================================================================
+       3B. AMBIENT WEBGL SHADER STAGE + UNHEARD LYRICS WORD-BY-WORD READER
+       ========================================================================= */
+    .ambient-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .ambient-stage.is-visible {
+      opacity: 1;
+    }
+
+    .ambient-gl-canvas {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      max-width: none;
+      object-fit: cover;
+      filter: blur(22px) saturate(1.25);
+      transform: translate3d(0, 0, 0) scale(1.06);
+    }
+
+    .ambient-css-fallback {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .ambient-blob {
+      position: absolute;
+      inset: -25%;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      filter: blur(70px) saturate(1.85);
+      will-change: transform;
+    }
+
+    .ambient-blob--1 {
+      opacity: 0.92;
+      animation: blobOrbitCW 22s linear infinite;
+    }
+
+    .ambient-blob--2 {
+      opacity: 0.75;
+      mix-blend-mode: screen;
+      animation: blobOrbitCCW 28s linear infinite;
+    }
+
+    .ambient-blob--3 {
+      inset: -15%;
+      opacity: 0.65;
+      animation: blobPulseDrift 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes blobOrbitCW {
+      0% { transform: translate3d(-4%, -3%, 0) rotate(0deg) scale(1.18); }
+      50% { transform: translate3d(4%, 3%, 0) rotate(180deg) scale(1.26); }
+      100% { transform: translate3d(-4%, -3%, 0) rotate(360deg) scale(1.18); }
+    }
+
+    @keyframes blobOrbitCCW {
+      0% { transform: translate3d(5%, -4%, 0) rotate(360deg) scale(1.22); }
+      50% { transform: translate3d(-5%, 4%, 0) rotate(180deg) scale(1.15); }
+      100% { transform: translate3d(5%, -4%, 0) rotate(0deg) scale(1.22); }
+    }
+
+    @keyframes blobPulseDrift {
+      0% { transform: translate3d(-6%, 5%, 0) scale(1.12); }
+      100% { transform: translate3d(6%, -5%, 0) scale(1.28); }
+    }
+
+    .ambient-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at 50% 38%,
+        rgba(0, 0, 0, 0.45) 0%,
+        rgba(0, 0, 0, 0.56) 100%
+      );
+    }
+
+    /* Unheard Lyrics 60fps Word-by-Word Reader */
+    .unheard-lyrics-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 0.46rem;
+      scroll-behavior: smooth;
+    }
+
+    .unheard-line {
+      display: flex;
+      align-items: baseline;
+      gap: 0.8rem;
+      padding: 0.56rem 0.85rem;
+      border-left: 3px solid transparent;
+      transform-origin: left center;
+      cursor: pointer;
+      transition:
+        transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        filter 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 200ms ease,
+        border-color 200ms ease;
+    }
+
+    .unheard-lyrics-lines.has-active-line .unheard-line.is-near {
+      opacity: 0.62;
+      filter: blur(0.45px);
+    }
+
+    .unheard-lyrics-lines.has-active-line .unheard-line.is-far {
+      opacity: 0.36;
+      filter: blur(1.15px);
+    }
+
+    .unheard-line:hover {
+      opacity: 0.96 !important;
+      filter: blur(0) !important;
+      background-color: rgba(255, 255, 255, 0.08);
+      border-left-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .unheard-line.is-active {
+      opacity: 1 !important;
+      filter: blur(0) !important;
+      transform: scale(1.024);
+      background-color: rgba(255, 255, 255, 0.09);
+      border-left-color: #ffffff;
+    }
+
+    .unheard-line__time {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .unheard-line.is-active .unheard-line__time {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .unheard-lyrics-lines.hide-timestamps .unheard-line__time {
+      display: none;
+    }
+
+    .unheard-line__text {
+      font-size: clamp(1.06rem, 1.55vw, 1.28rem);
+      font-weight: 600;
+      line-height: 1.55;
+      word-break: break-word;
+      color: rgba(255, 255, 255, 0.85);
+      transition: color 200ms ease, text-shadow 200ms ease;
+    }
+
+    .unheard-line.is-active:not(.is-word-line) .unheard-line__text {
+      color: #ffffff;
+      text-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
+    }
+
+    .unheard-word {
+      display: inline;
+      cursor: pointer;
+    }
+
+    .unheard-word__text {
+      display: inline-block;
+      --p: 0%;
+      color: transparent;
+      background-image: linear-gradient(
+        90deg,
+        #ffffff 0%,
+        #ffffff var(--p),
+        rgba(255, 255, 255, 0.35) var(--p),
+        rgba(255, 255, 255, 0.35) 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), filter 150ms ease;
+      will-change: transform;
+    }
+
+    .unheard-word.is-word-sung .unheard-word__text {
+      --p: 100%;
+      color: #ffffff;
+      background-image: none;
+    }
+
+    .unheard-word.is-word-future .unheard-word__text {
+      --p: 0%;
+    }
+
+    .unheard-word.is-word-active .unheard-word__text {
+      transform: translateY(-2px);
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.52));
+    }
+
+    .unheard-word:hover .unheard-word__text {
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-blob {
+        animation: none !important;
+      }
+      .unheard-line,
+      .unheard-word__text {
+        transition: none !important;
+      }
     }
 
     .brutal-input {
@@ -391,7 +616,18 @@
 
 <body class="antialiased">
 
-  <div class="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-36 lg:pb-10">
+  <!-- Fixed Fullscreen WebGL / 3-Layer CSS Ambient Blur Stage (Unheard Lyrics Engine) -->
+  <div id="ambientStage" class="ambient-stage" aria-hidden="true">
+    <canvas id="ambientGlCanvas" class="ambient-gl-canvas" width="160" height="160"></canvas>
+    <div id="ambientCssFallback" class="ambient-css-fallback" hidden>
+      <div class="ambient-blob ambient-blob--1"></div>
+      <div class="ambient-blob ambient-blob--2"></div>
+      <div class="ambient-blob ambient-blob--3"></div>
+    </div>
+    <div class="ambient-scrim"></div>
+  </div>
+
+  <div class="relative z-10 max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-36 lg:pb-10">
 
     <!-- =======================================================================
          HEADER — Unwritten Wordmark Identity + Terminal Status Controls
@@ -422,8 +658,19 @@
         </span>
       </div>
 
-      <!-- Top-Right Gemini Model Indicator & Settings Gear -->
+      <!-- Top-Right Shader Toggle, Gemini Model Indicator & Settings Gear -->
       <div class="flex items-center gap-2 shrink-0 ml-auto sm:ml-0">
+        <button
+          id="shaderToggleBtn"
+          type="button"
+          title="Activar o desactivar fondo animado con blur vivo"
+          class="brutal-btn h-9 px-3 font-mono-accent text-[11px] font-semibold flex items-center gap-1.5 cursor-pointer"
+          style="border-color: var(--line-strong);"
+        >
+          <span class="material-symbols-sharp text-[15px]">blur_on</span>
+          <span id="shaderToggleLabel">Shader: ON</span>
+        </button>
+
         <button
           id="quickApiShortcutBtn"
           type="button"
@@ -639,16 +886,23 @@
             <!-- Source Status Strip -->
             <div
               id="playerSourceBar"
-              class="hidden px-4 py-2 border-t border-white/25 bg-black/70 flex items-center justify-between gap-2 text-xs"
+              class="hidden px-4 py-2 border-t border-white/25 bg-black/70 flex flex-wrap items-center justify-between gap-2 text-xs"
             >
-              <span id="playerSourceNote" class="font-mono-accent truncate text-[11px] text-neutral-300">Ready to sync</span>
-              <div class="flex items-center gap-3 shrink-0">
+              <span id="playerSourceNote" class="font-mono-accent truncate text-[11px] text-neutral-300">SIN ANUNCIOS</span>
+              <div class="flex items-center gap-3 shrink-0 ml-auto">
+                <button
+                  id="retryAdFreeBtn"
+                  type="button"
+                  class="hidden font-mono-accent text-[11px] font-semibold text-white hover:underline cursor-pointer"
+                >
+                  Reintentar sin anuncios
+                </button>
                 <button
                   id="quickLoadAudioSyncBtn"
                   type="button"
                   class="font-mono-accent text-[11px] font-semibold text-white hover:underline cursor-pointer"
                 >
-                  Local Audio
+                  Audio local
                 </button>
                 <a
                   id="openYtExternalLink"
@@ -663,7 +917,7 @@
             </div>
 
             <!-- Unified Playback Transport Bar -->
-            <div class="px-4 py-3.5 border-t border-white/25 flex items-center gap-3">
+            <div class="px-4 py-3.5 border-t border-white/25 flex items-center gap-2.5 sm:gap-3">
               <button
                 id="playToggleBtn"
                 type="button"
@@ -691,6 +945,27 @@
                 <span class="opacity-50">/</span>
                 <span id="durationTimeLabel">01:00.0</span>
               </div>
+
+              <button
+                id="muteToggleBtn"
+                type="button"
+                aria-label="Mute / Unmute"
+                title="Silenciar / Activar sonido"
+                class="brutal-btn w-8 h-8 flex items-center justify-center cursor-pointer shrink-0 border-white/50"
+              >
+                <span id="muteToggleIcon" class="material-symbols-sharp text-[17px]">volume_up</span>
+              </button>
+
+              <input
+                id="volumeSlider"
+                type="range"
+                min="0"
+                max="1"
+                step="0.02"
+                value="1"
+                aria-label="Volumen"
+                class="brutal-slider hidden sm:block w-16 cursor-pointer shrink-0"
+              />
             </div>
 
             <!-- Live Karaoke Stage -->
@@ -732,19 +1007,27 @@
                 </p>
               </div>
 
-              <!-- Segmented Switch: Verses vs Raw .LRC -->
+              <!-- Segmented Switch: Verses vs Reader vs Raw .LRC -->
               <div class="seg-group shrink-0" role="tablist" aria-label="Editor mode">
                 <button
                   id="tabVisualBtn"
                   type="button"
-                  class="seg-btn is-active px-3.5 py-1.5 font-mono-accent text-xs cursor-pointer"
+                  class="seg-btn is-active px-3 sm:px-3.5 py-1.5 font-mono-accent text-xs cursor-pointer"
                 >
                   Verses
                 </button>
                 <button
+                  id="tabReaderBtn"
+                  type="button"
+                  title="Visor estilo Unheard Lyrics con barrido word-by-word a 60fps"
+                  class="seg-btn px-3 sm:px-3.5 py-1.5 font-mono-accent text-xs cursor-pointer"
+                >
+                  Reader
+                </button>
+                <button
                   id="tabRawBtn"
                   type="button"
-                  class="seg-btn px-3.5 py-1.5 font-mono-accent text-xs cursor-pointer"
+                  class="seg-btn px-3 sm:px-3.5 py-1.5 font-mono-accent text-xs cursor-pointer"
                 >
                   Raw .LRC
                 </button>
@@ -880,6 +1163,29 @@
             class="flex-1 overflow-y-auto clean-scroll p-3 sm:p-4 space-y-1 max-h-[465px] lg:max-h-[505px]"
           >
             <!-- Populated dynamically -->
+          </div>
+
+          <!-- Unheard Lyrics 60fps Word-by-Word Reader Container -->
+          <div
+            id="readerLyricsWrapper"
+            class="hidden flex-1 flex flex-col max-h-[465px] lg:max-h-[505px]"
+          >
+            <div class="px-4 py-2 border-b border-white/15 bg-black/40 flex items-center justify-between gap-2">
+              <span class="font-mono-accent text-[11px] text-neutral-400">
+                Haz clic en cualquier palabra o verso para saltar a ese instante
+              </span>
+              <button
+                id="readerTimesToggleBtn"
+                type="button"
+                class="brutal-btn px-2.5 py-1 font-mono-accent text-[11px] cursor-pointer"
+              >
+                Tiempos: ON
+              </button>
+            </div>
+            <div
+              id="readerLyricsContainer"
+              class="unheard-lyrics-lines flex-1 overflow-y-auto clean-scroll px-4 sm:px-6 py-6"
+            ></div>
           </div>
 
           <!-- Raw LRC Code Textarea -->
@@ -1245,6 +1551,15 @@
         currentTime: 0,
         duration: 60,
         syncTimer: null,
+        rafId: 0,
+        volume: 1,
+        muted: false,
+        loadGen: 0,
+        streamCandidates: [],
+        streamIndex: 0,
+        wantAutoPlayOnRecover: false,
+        readerShowTimes: true,
+        readerUserScrollUntil: 0,
 
         offsetSeconds: 0,
         lyrics: [],
@@ -1277,11 +1592,14 @@
         generateLabel: document.getElementById('generateLabel'),
         quickApiShortcutBtn: document.getElementById('quickApiShortcutBtn'),
         apiStatusPillLabel: document.getElementById('apiStatusPillLabel'),
+        shaderToggleBtn: document.getElementById('shaderToggleBtn'),
+        shaderToggleLabel: document.getElementById('shaderToggleLabel'),
 
         htmlAudioPlayer: document.getElementById('htmlAudioPlayer'),
         videoStage: document.getElementById('videoStage'),
         playerSourceBar: document.getElementById('playerSourceBar'),
         playerSourceNote: document.getElementById('playerSourceNote'),
+        retryAdFreeBtn: document.getElementById('retryAdFreeBtn'),
         quickLoadAudioSyncBtn: document.getElementById('quickLoadAudioSyncBtn'),
         openYtExternalLink: document.getElementById('openYtExternalLink'),
 
@@ -1290,6 +1608,9 @@
         timelineScrubber: document.getElementById('timelineScrubber'),
         currentTimeLabel: document.getElementById('currentTimeLabel'),
         durationTimeLabel: document.getElementById('durationTimeLabel'),
+        muteToggleBtn: document.getElementById('muteToggleBtn'),
+        muteToggleIcon: document.getElementById('muteToggleIcon'),
+        volumeSlider: document.getElementById('volumeSlider'),
         previewCurrentLine: document.getElementById('previewCurrentLine'),
         previewNextLine: document.getElementById('previewNextLine'),
 
@@ -1305,10 +1626,14 @@
 
         lineCountBadge: document.getElementById('lineCountBadge'),
         tabVisualBtn: document.getElementById('tabVisualBtn'),
+        tabReaderBtn: document.getElementById('tabReaderBtn'),
         tabRawBtn: document.getElementById('tabRawBtn'),
         loadingPanel: document.getElementById('loadingPanel'),
         loadingSubtext: document.getElementById('loadingSubtext'),
         visualLyricsContainer: document.getElementById('visualLyricsContainer'),
+        readerLyricsWrapper: document.getElementById('readerLyricsWrapper'),
+        readerLyricsContainer: document.getElementById('readerLyricsContainer'),
+        readerTimesToggleBtn: document.getElementById('readerTimesToggleBtn'),
         rawEditorWrapper: document.getElementById('rawEditorWrapper'),
         rawLyricsTextarea: document.getElementById('rawLyricsTextarea'),
 
@@ -1501,6 +1826,7 @@
         if (!skipRender) {
           updateVisibleTimestampsOnly();
           els.rawLyricsTextarea.value = buildExportText();
+          if (state.viewMode === 'reader') renderUnheardReaderLyrics();
           updateKaraokeMonitor();
           highlightActiveVerseRow({ scrollIntoView: false });
         }
@@ -1649,6 +1975,488 @@
           if (state.includeMetadataHeaders) {
             els.rawLyricsTextarea.value = buildExportText();
           }
+          updateMediaSessionMetadata();
+          const stageTitleEl = document.getElementById('adfreeStageTitle');
+          const stageArtistEl = document.getElementById('adfreeStageArtist');
+          if (stageTitleEl) stageTitleEl.textContent = els.trackTitleInput.value.trim() || `YouTube · ${videoId}`;
+          if (stageArtistEl) stageArtistEl.textContent = els.trackArtistInput.value.trim() || 'Unheard Ad-Free Stream';
+        } catch (_) {}
+      }
+
+      // -----------------------------------------------------------------------
+      // 5B. UNHEARD WEBGL AMBIENT SHADER + AD-FREE HYBRID AUDIO RESOLVER
+      // -----------------------------------------------------------------------
+      const UNHEARD_API_BASE = 'https://unheard-api.chose-idgf.workers.dev';
+      const STORAGE_SHADER_KEY = 'unheard_shader';
+
+      function getUnheardThumbUrl(videoId) {
+        return `${UNHEARD_API_BASE}/api/thumb/${encodeURIComponent(videoId)}`;
+      }
+
+      const ambientShader = (() => {
+        const INTERNAL_RES = 160;
+        const POT_SIZE = 64;
+        const VS_SRC = `
+          attribute vec2 a_pos;
+          varying vec2 v_uv;
+          void main() {
+            v_uv = a_pos * 0.5 + 0.5;
+            v_uv.y = 1.0 - v_uv.y;
+            gl_Position = vec4(a_pos, 0.0, 1.0);
+          }
+        `;
+        const FS_SRC = `
+          precision mediump float;
+          varying vec2 v_uv;
+          uniform sampler2D u_tex;
+          uniform float u_time;
+          vec2 rot2d(vec2 p, float a) {
+            float c = cos(a), s = sin(a);
+            return vec2(p.x * c - p.y * s, p.x * s + p.y * c);
+          }
+          void main() {
+            vec2 p = v_uv - 0.5;
+            float t = u_time;
+            vec2 warp = vec2(
+              sin(p.y * 3.4 + t * 0.85) + cos(p.x * 2.7 - t * 0.65),
+              cos(p.x * 3.2 + t * 0.75) + sin(p.y * 2.9 + t * 0.92)
+            ) * 0.16;
+            vec2 uvA = clamp(rot2d(p * 0.78 + warp, t * 0.36) + 0.5, 0.04, 0.96);
+            vec2 uvB = clamp(rot2d(p * 0.82 - warp * 0.9, -t * 0.44) + 0.5, 0.04, 0.96);
+            vec2 uvC = clamp(rot2d(p * 0.55, sin(t * 0.28) * 1.3) + 0.5 + vec2(sin(t * 0.52), cos(t * 0.47)) * 0.22, 0.05, 0.95);
+            vec2 uvD = clamp(0.5 - p * 0.65 + warp * 0.75, 0.04, 0.96);
+            vec3 cA = texture2D(u_tex, uvA).rgb;
+            vec3 cB = texture2D(u_tex, uvB).rgb;
+            vec3 cC = texture2D(u_tex, uvC).rgb;
+            vec3 cD = texture2D(u_tex, uvD).rgb;
+            float m1 = 0.5 + 0.5 * sin(p.x * 3.0 + p.y * 2.0 + t * 0.9);
+            float m2 = 0.5 + 0.5 * cos(p.y * 3.2 - p.x * 1.8 - t * 0.75);
+            vec3 col = mix(mix(cA, cB, m1), mix(cC, cD, m2), 0.48);
+            float luma = dot(col, vec3(0.299, 0.587, 0.114));
+            col = clamp(mix(vec3(luma), col, 1.55), 0.0, 1.0);
+            col = mix(vec3(0.06, 0.06, 0.08), col, 0.92);
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `;
+
+        const stage = document.getElementById('ambientStage');
+        const canvas = document.getElementById('ambientGlCanvas');
+        const fallbackEl = document.getElementById('ambientCssFallback');
+        const blobs = fallbackEl ? Array.from(fallbackEl.querySelectorAll('.ambient-blob')) : [];
+        const potCanvas = document.createElement('canvas');
+        potCanvas.width = POT_SIZE;
+        potCanvas.height = POT_SIZE;
+
+        let gl = null;
+        let program = null;
+        let texture = null;
+        let uTimeLoc = null;
+        let webglReady = false;
+        let usingFallback = false;
+        let hasTexture = false;
+        let currentVid = null;
+        let activeTrack = false;
+        let shaderRaf = 0;
+        const startTime = performance.now();
+        let reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let enabled = true;
+        try {
+          const saved = localStorage.getItem(STORAGE_SHADER_KEY);
+          enabled = saved ? saved === 'on' : true;
+        } catch (_) {}
+
+        function compile(ctx, type, src) {
+          const sh = ctx.createShader(type);
+          if (!sh) return null;
+          ctx.shaderSource(sh, src);
+          ctx.compileShader(sh);
+          if (!ctx.getShaderParameter(sh, ctx.COMPILE_STATUS)) {
+            ctx.deleteShader(sh);
+            return null;
+          }
+          return sh;
+        }
+
+        function preparePot(img) {
+          const ctx2d = potCanvas.getContext('2d', { willReadFrequently: true });
+          if (!ctx2d) return null;
+          const iw = img.naturalWidth || img.width || 320;
+          const ih = img.naturalHeight || img.height || 180;
+          const sy = Math.floor(ih * 0.14);
+          const sh = Math.max(1, Math.floor(ih * 0.72));
+          ctx2d.clearRect(0, 0, POT_SIZE, POT_SIZE);
+          ctx2d.drawImage(img, 0, sy, iw, sh, 0, 0, POT_SIZE, POT_SIZE);
+          try {
+            const imgData = ctx2d.getImageData(0, 0, POT_SIZE, POT_SIZE);
+            const d = imgData.data;
+            for (let i = 0; i < d.length; i += 4) {
+              let r = (d[i] / 255 - 0.45) * 1.18 + 0.48;
+              let g = (d[i + 1] / 255 - 0.45) * 1.18 + 0.48;
+              let b = (d[i + 2] / 255 - 0.45) * 1.18 + 0.48;
+              const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+              r = Math.min(1, Math.max(0, lum + (r - lum) * 1.42));
+              g = Math.min(1, Math.max(0, lum + (g - lum) * 1.42));
+              b = Math.min(1, Math.max(0, lum + (b - lum) * 1.42));
+              d[i] = Math.round(r * 255);
+              d[i + 1] = Math.round(g * 255);
+              d[i + 2] = Math.round(b * 255);
+              d[i + 3] = 255;
+            }
+            ctx2d.putImageData(imgData, 0, 0);
+          } catch (_) {}
+          return potCanvas;
+        }
+
+        function setupGl() {
+          if (!canvas) return;
+          canvas.width = INTERNAL_RES;
+          canvas.height = INTERNAL_RES;
+          try {
+            gl = canvas.getContext('webgl', {
+              alpha: false, antialias: false, depth: false, stencil: false,
+              preserveDrawingBuffer: true, powerPreference: 'low-power'
+            }) || canvas.getContext('experimental-webgl');
+            if (!gl) { webglReady = false; return; }
+            const vs = compile(gl, gl.VERTEX_SHADER, VS_SRC);
+            const fs = compile(gl, gl.FRAGMENT_SHADER, FS_SRC);
+            if (!vs || !fs) { webglReady = false; return; }
+            const prog = gl.createProgram();
+            gl.attachShader(prog, vs);
+            gl.attachShader(prog, fs);
+            gl.linkProgram(prog);
+            if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { webglReady = false; return; }
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+            gl.useProgram(prog);
+            const posLoc = gl.getAttribLocation(prog, 'a_pos');
+            gl.enableVertexAttribArray(posLoc);
+            gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+            texture = gl.createTexture();
+            gl.bindTexture(gl.TEXTURE_2D, texture);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 2, 2, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([
+              62, 48, 88, 255, 36, 72, 96, 255, 86, 44, 66, 255, 44, 58, 92, 255
+            ]));
+            program = prog;
+            uTimeLoc = gl.getUniformLocation(prog, 'u_time');
+            webglReady = true;
+          } catch (_) {
+            webglReady = false;
+          }
+        }
+
+        function activateFallback() {
+          usingFallback = true;
+          if (canvas) canvas.hidden = true;
+          if (fallbackEl) fallbackEl.hidden = false;
+        }
+
+        function drawFrame(now) {
+          if (!webglReady || !gl || !program) return;
+          gl.viewport(0, 0, INTERNAL_RES, INTERNAL_RES);
+          gl.useProgram(program);
+          const speed = reducedMotion ? 0.15 : 1.0;
+          gl.uniform1f(uTimeLoc, (now - startTime) * 0.001 * speed);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+        }
+
+        function stopLoop() {
+          if (shaderRaf) {
+            cancelAnimationFrame(shaderRaf);
+            shaderRaf = 0;
+          }
+        }
+
+        function syncLoop() {
+          const show = activeTrack && enabled;
+          if (stage) stage.classList.toggle('is-visible', show);
+          document.body.classList.toggle('ambient-active', show);
+          if (els.shaderToggleLabel) {
+            els.shaderToggleLabel.textContent = enabled ? 'Shader: ON' : 'Shader: OFF';
+          }
+          if (!show || !webglReady || usingFallback || document.hidden) {
+            stopLoop();
+            return;
+          }
+          if (reducedMotion) {
+            stopLoop();
+            drawFrame(performance.now());
+            return;
+          }
+          if (shaderRaf) return;
+          const tick = (now) => {
+            shaderRaf = 0;
+            if (!activeTrack || !enabled || usingFallback || reducedMotion || document.hidden) return;
+            drawFrame(now);
+            shaderRaf = requestAnimationFrame(tick);
+          };
+          shaderRaf = requestAnimationFrame(tick);
+        }
+
+        function loadCover(vid) {
+          const url = getUnheardThumbUrl(vid);
+          blobs.forEach((b) => { b.style.backgroundImage = `url("${url}")`; });
+          if (!webglReady || !gl) {
+            activateFallback();
+            syncLoop();
+            return;
+          }
+          if (!hasTexture && fallbackEl) fallbackEl.hidden = false;
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => {
+            if (vid !== currentVid) return;
+            if (!webglReady || !gl) { activateFallback(); syncLoop(); return; }
+            try {
+              const pot = preparePot(img) || img;
+              gl.bindTexture(gl.TEXTURE_2D, texture);
+              gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+              gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+              gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+              gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+              gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pot);
+              hasTexture = true;
+              usingFallback = false;
+              if (canvas) canvas.hidden = false;
+              if (fallbackEl) fallbackEl.hidden = true;
+              drawFrame(performance.now());
+              syncLoop();
+            } catch (_) {
+              activateFallback();
+              syncLoop();
+            }
+          };
+          img.onerror = () => {
+            if (vid !== currentVid) return;
+            activateFallback();
+            syncLoop();
+          };
+          img.src = url;
+        }
+
+        setupGl();
+        if (canvas) {
+          canvas.addEventListener('webglcontextlost', (e) => {
+            e.preventDefault();
+            stopLoop();
+            webglReady = false;
+            activateFallback();
+          });
+          canvas.addEventListener('webglcontextrestored', () => {
+            setupGl();
+            if (currentVid && enabled) loadCover(currentVid);
+          });
+        }
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) stopLoop();
+          else syncLoop();
+        });
+        window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) => {
+          reducedMotion = e.matches;
+          syncLoop();
+        });
+
+        return {
+          setTrack(vid) {
+            if (!vid) {
+              activeTrack = false;
+              currentVid = null;
+              syncLoop();
+              return;
+            }
+            activeTrack = true;
+            if (vid !== currentVid) {
+              currentVid = vid;
+              hasTexture = false;
+              if (enabled) loadCover(vid);
+            } else if (enabled && !hasTexture) {
+              loadCover(vid);
+            }
+            syncLoop();
+          },
+          toggle() {
+            enabled = !enabled;
+            try { localStorage.setItem(STORAGE_SHADER_KEY, enabled ? 'on' : 'off'); } catch (_) {}
+            if (enabled && currentVid && !hasTexture) loadCover(currentVid);
+            syncLoop();
+            return enabled;
+          },
+          refreshUi() {
+            syncLoop();
+          }
+        };
+      })();
+
+      function scoreDirectAudioStream(c) {
+        if (!c || !c.url || !/^https?:\/\//i.test(c.url)) return -1;
+        const m = String(c.mimeType || '').toLowerCase();
+        let sc = 0;
+        if (m.includes('audio/mp4') || m.includes('m4a')) sc += 1000;
+        else if (m.includes('audio/webm') || m.includes('opus')) sc += 500;
+        else if (m.startsWith('audio/')) sc += 100;
+        else return -1;
+        const kbps = c.bitrate > 1000 ? c.bitrate / 1000 : c.bitrate;
+        if (kbps >= 115 && kbps <= 175) sc += 300 - Math.abs(144 - kbps);
+        else if (kbps > 175) sc += 220;
+        else sc += kbps;
+        return sc;
+      }
+
+      function toInvidiousLocalUrl(rawUrl, base) {
+        if (!rawUrl) return '';
+        try {
+          const resolved = rawUrl.startsWith('/') ? new URL(rawUrl, base) : new URL(rawUrl);
+          const baseUrl = new URL(base);
+          if (resolved.hostname.endsWith('googlevideo.com') || resolved.hostname !== baseUrl.hostname) {
+            const proxied = new URL(resolved.pathname + resolved.search, baseUrl.origin);
+            proxied.searchParams.set('local', 'true');
+            return proxied.toString();
+          }
+          resolved.searchParams.set('local', 'true');
+          return resolved.toString();
+        } catch (_) {
+          if (rawUrl.startsWith('/')) {
+            const sep = rawUrl.includes('?') ? '&' : '?';
+            return rawUrl.includes('local=true') ? `${base}${rawUrl}` : `${base}${rawUrl}${sep}local=true`;
+          }
+          return rawUrl;
+        }
+      }
+
+      async function fetchJsonTimeout(url, ms) {
+        const ac = new AbortController();
+        const t = setTimeout(() => ac.abort(), ms);
+        try {
+          const res = await fetch(url, { signal: ac.signal });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } finally {
+          clearTimeout(t);
+        }
+      }
+
+      async function resolveAdFreeCandidateQueue(videoId) {
+        const workerTask = fetchJsonTimeout(
+          `${UNHEARD_API_BASE}/api/audio/${encodeURIComponent(videoId)}`,
+          4000
+        ).catch(() => null);
+
+        const invBases = ['https://yt.chocolatemoo53.com', 'https://inv.nadeko.net'];
+        const pipedBases = ['https://api.piped.private.coffee', 'https://pipedapi.ducks.party'];
+
+        const directTasks = [
+          ...invBases.map(async (base) => {
+            const data = await fetchJsonTimeout(`${base}/api/v1/videos/${encodeURIComponent(videoId)}?local=true`, 2600);
+            const dur = Number(data.lengthSeconds || 0);
+            const list = (Array.isArray(data.adaptiveFormats) ? data.adaptiveFormats : [])
+              .filter((f) => f && typeof f.type === 'string' && f.type.toLowerCase().startsWith('audio/') && f.url)
+              .map((f) => ({
+                url: toInvidiousLocalUrl(f.url, base),
+                mimeType: f.type,
+                bitrate: Number(f.bitrate || 0),
+                duration: dur
+              }));
+            list.push({
+              url: `${base}/latest_version?id=${encodeURIComponent(videoId)}&itag=140&local=true`,
+              mimeType: 'audio/mp4',
+              bitrate: 128000,
+              duration: dur
+            });
+            return list.filter((x) => scoreDirectAudioStream(x) >= 0).sort((a, b) => scoreDirectAudioStream(b) - scoreDirectAudioStream(a));
+          }),
+          ...pipedBases.map(async (base) => {
+            const data = await fetchJsonTimeout(`${base}/streams/${encodeURIComponent(videoId)}`, 2600);
+            const dur = Number(data.duration || 0);
+            const list = (Array.isArray(data.audioStreams) ? data.audioStreams : [])
+              .filter((s) => s && !s.videoOnly && s.url && String(s.mimeType || '').toLowerCase().startsWith('audio/'))
+              .map((s) => ({
+                url: s.url,
+                mimeType: s.mimeType,
+                bitrate: Number(s.bitrate || 0),
+                duration: dur
+              }));
+            return list.filter((x) => scoreDirectAudioStream(x) >= 0).sort((a, b) => scoreDirectAudioStream(b) - scoreDirectAudioStream(a));
+          })
+        ];
+
+        const [workerData, ...directSettled] = await Promise.all([
+          workerTask,
+          ...directTasks.map((p) => p.catch(() => []))
+        ]);
+
+        const directFlat = directSettled.flat().sort((a, b) => scoreDirectAudioStream(b) - scoreDirectAudioStream(a));
+        const urls = [];
+        const addUrl = (u) => {
+          if (u && typeof u === 'string' && /^https?:\/\//i.test(u) && !urls.includes(u)) {
+            urls.push(u);
+          }
+        };
+
+        let duration = 0;
+        for (const d of directFlat) {
+          addUrl(d.url);
+          if (!duration && d.duration > 0) duration = d.duration;
+        }
+        if (workerData) {
+          if (Array.isArray(workerData.urls)) workerData.urls.forEach(addUrl);
+          addUrl(workerData.url);
+          if (!duration && Number(workerData.duration) > 0) duration = Number(workerData.duration);
+        }
+        return { urls, duration };
+      }
+
+      function setupMediaSessionBindings() {
+        if (!('mediaSession' in navigator)) return;
+        const ms = navigator.mediaSession;
+        const safe = (act, fn) => { try { ms.setActionHandler(act, fn); } catch (_) {} };
+        safe('play', () => { if (!state.isPlaying) togglePlayback(); });
+        safe('pause', () => { if (state.isPlaying) togglePlayback(); });
+        safe('seekto', (details) => {
+          if (details && typeof details.seekTime === 'number') {
+            seekPlaybackTo(details.seekTime);
+          }
+        });
+      }
+
+      function updateMediaSessionMetadata() {
+        if (!('mediaSession' in navigator) || typeof window.MediaMetadata !== 'function') return;
+        try {
+          const title = els.trackTitleInput.value.trim() || (state.localAudioFile ? state.localAudioFile.name : 'Unwritten Studio');
+          const artist = els.trackArtistInput.value.trim() || 'Unheard Ecosystem';
+          const artwork = state.videoId
+            ? [{ src: getUnheardThumbUrl(state.videoId), sizes: '320x180', type: 'image/jpeg' }]
+            : [];
+          navigator.mediaSession.metadata = new MediaMetadata({ title, artist, album: 'Unwritten IV', artwork });
+        } catch (_) {}
+      }
+
+      // Smooth 60fps YouTube time interpolation anchor (when in YouTube fallback mode)
+      let ytAnchorMediaTime = 0;
+      let ytAnchorPerfNow = 0;
+      let ytLastRawTime = -1;
+      let ytLastPollNow = 0;
+      let clockLastPerfNow = 0;
+
+      function syncYtTimeAnchor(now, force = false) {
+        if (!ytPlayer || !ytPlayerReady) return;
+        if (!force && now - ytLastPollNow < 180) return;
+        ytLastPollNow = now;
+        try {
+          const raw = ytPlayer.getCurrentTime();
+          const dur = ytPlayer.getDuration();
+          if (Number.isFinite(dur) && dur > 0) state.duration = dur;
+          if (typeof raw === 'number' && !Number.isNaN(raw)) {
+            const est = ytAnchorMediaTime + (now - ytAnchorPerfNow) / 1000;
+            if (force || raw !== ytLastRawTime || Math.abs(est - raw) > 0.14) {
+              ytLastRawTime = raw;
+              ytAnchorMediaTime = raw;
+              ytAnchorPerfNow = now;
+            }
+          }
         } catch (_) {}
       }
 
@@ -1657,6 +2465,7 @@
         if (newVideoId === prevVideoId) return;
 
         state.videoId = newVideoId;
+        ambientShader.setTrack(newVideoId);
 
         if (newVideoId) {
           autoFetchYouTubeMetadata(newVideoId, {
@@ -1675,35 +2484,60 @@
         els.playToggleIcon.textContent = playing ? 'pause' : 'play_arrow';
         els.playToggleBtn.style.backgroundColor = playing ? '#ffffff' : 'var(--bg-recessed)';
         els.playToggleBtn.style.color = playing ? '#000000' : '#ffffff';
+        if ('mediaSession' in navigator) {
+          try { navigator.mediaSession.playbackState = playing ? 'playing' : 'paused'; } catch (_) {}
+        }
 
         if (playing) {
-          
-          if (!state.syncTimer) {
-            state.syncTimer = setInterval(syncTick, 40);
+          clockLastPerfNow = performance.now();
+          if (state.playbackMode === 'youtube') {
+            syncYtTimeAnchor(clockLastPerfNow, true);
           }
+          startPlaybackRaf();
         } else {
-          
-          clearInterval(state.syncTimer);
-          state.syncTimer = null;
+          stopPlaybackRaf();
+          if (state.syncTimer) {
+            clearInterval(state.syncTimer);
+            state.syncTimer = null;
+          }
           highlightActiveVerseRow();
+          updateUnheardReaderFrame(state.currentTime, false);
         }
       }
 
-      function syncTick() {
+      function startPlaybackRaf() {
+        if (state.rafId) return;
+        const loop = (now) => {
+          state.rafId = 0;
+          if (!state.isPlaying) return;
+          syncTick(now);
+          state.rafId = requestAnimationFrame(loop);
+        };
+        state.rafId = requestAnimationFrame(loop);
+      }
+
+      function stopPlaybackRaf() {
+        if (state.rafId) {
+          cancelAnimationFrame(state.rafId);
+          state.rafId = 0;
+        }
+      }
+
+      function syncTick(now = performance.now()) {
         if (state.playbackMode === 'youtube' && ytPlayer && ytPlayerReady) {
-          try {
-            const t = ytPlayer.getCurrentTime();
-            const d = ytPlayer.getDuration();
-            if (Number.isFinite(t)) state.currentTime = t;
-            if (Number.isFinite(d) && d > 0) state.duration = d;
-          } catch (_) {}
-        } else if (state.playbackMode === 'audio' && state.localAudioUrl) {
+          syncYtTimeAnchor(now, false);
+          state.currentTime = state.isPlaying
+            ? Math.max(0, ytAnchorMediaTime + (now - ytAnchorPerfNow) / 1000)
+            : ytAnchorMediaTime;
+        } else if (state.playbackMode === 'audio' || state.playbackMode === 'adfree') {
           state.currentTime = els.htmlAudioPlayer.currentTime || 0;
           if (Number.isFinite(els.htmlAudioPlayer.duration) && els.htmlAudioPlayer.duration > 0) {
             state.duration = els.htmlAudioPlayer.duration;
           }
         } else if (state.isPlaying) {
-          state.currentTime += 0.04;
+          const dt = clockLastPerfNow > 0 ? Math.min(0.1, (now - clockLastPerfNow) / 1000) : 0.016;
+          clockLastPerfNow = now;
+          state.currentTime += dt;
           const maxGoal = Math.max(
             60,
             state.lyrics.length ? effectiveTime(state.lyrics[state.lyrics.length - 1].baseTime) + 8 : 60
@@ -1718,6 +2552,7 @@
         renderTransportReadout();
         updateKaraokeMonitor();
         highlightActiveVerseRow();
+        updateUnheardReaderFrame(state.currentTime, true);
       }
 
       function renderTransportReadout() {
@@ -1740,14 +2575,24 @@
         state.currentTime = target;
 
         if (state.playbackMode === 'youtube' && ytPlayer && ytPlayerReady) {
+          const now = performance.now();
+          ytAnchorMediaTime = target;
+          ytAnchorPerfNow = now;
+          ytLastRawTime = target;
           try {
             ytPlayer.seekTo(target, true);
             if (autoPlay) ytPlayer.playVideo();
           } catch (_) {}
-        } else if (state.playbackMode === 'audio' && state.localAudioUrl) {
+        } else if (state.playbackMode === 'audio' || state.playbackMode === 'adfree') {
           try {
             els.htmlAudioPlayer.currentTime = target;
-            if (autoPlay) els.htmlAudioPlayer.play().catch(() => {});
+            if (autoPlay) {
+              if (state.playbackMode === 'adfree') state.wantAutoPlayOnRecover = true;
+              els.htmlAudioPlayer.play().catch((err) => {
+                if (err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) return;
+                if (state.playbackMode === 'adfree') advanceAdFreeStreamOrFallback(state.loadGen);
+              });
+            }
           } catch (_) {}
         } else if (autoPlay && !state.isPlaying) {
           updateSyncLoopState(true);
@@ -1756,6 +2601,7 @@
         renderTransportReadout();
         updateKaraokeMonitor();
         highlightActiveVerseRow({ scrollIntoView: false });
+        updateUnheardReaderFrame(state.currentTime, false);
       }
 
       function togglePlayback() {
@@ -1768,10 +2614,19 @@
           } catch (_) {}
         }
 
-        if (state.playbackMode === 'audio' && state.localAudioUrl) {
+        if (state.playbackMode === 'audio' || state.playbackMode === 'adfree') {
           if (els.htmlAudioPlayer.paused) {
-            els.htmlAudioPlayer.play().catch(() => showToast('No se pudo reproducir el audio', 'warning'));
+            if (state.playbackMode === 'adfree') state.wantAutoPlayOnRecover = true;
+            els.htmlAudioPlayer.play().catch((err) => {
+              if (err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) return;
+              if (state.playbackMode === 'adfree') {
+                advanceAdFreeStreamOrFallback(state.loadGen);
+              } else {
+                showToast('No se pudo reproducir el audio', 'warning');
+              }
+            });
           } else {
+            state.wantAutoPlayOnRecover = false;
             els.htmlAudioPlayer.pause();
           }
           return;
@@ -1780,15 +2635,224 @@
         updateSyncLoopState(!state.isPlaying);
       }
 
-      async function refreshMonitorStage() {
-        updateSyncLoopState(false);
+      function setPlayerVolume(v) {
+        const clamped = Math.min(1, Math.max(0, Number(v)));
+        state.volume = clamped;
+        state.muted = clamped === 0;
+        els.htmlAudioPlayer.volume = clamped;
+        els.htmlAudioPlayer.muted = state.muted;
+        if (ytPlayer && ytPlayerReady && typeof ytPlayer.setVolume === 'function') {
+          try { ytPlayer.setVolume(Math.round(clamped * 100)); } catch (_) {}
+        }
+        if (els.volumeSlider) els.volumeSlider.value = String(state.muted ? 0 : state.volume);
+        if (els.muteToggleIcon) {
+          els.muteToggleIcon.textContent = state.muted || state.volume === 0
+            ? 'volume_off'
+            : (state.volume < 0.5 ? 'volume_down' : 'volume_up');
+        }
+      }
 
+      function togglePlayerMute() {
+        state.muted = !state.muted;
+        els.htmlAudioPlayer.muted = state.muted;
+        if (!state.muted && state.volume === 0) {
+          state.volume = 0.8;
+          els.htmlAudioPlayer.volume = 0.8;
+        }
+        if (ytPlayer && ytPlayerReady) {
+          try {
+            if (state.muted) ytPlayer.mute?.();
+            else {
+              ytPlayer.unMute?.();
+              ytPlayer.setVolume?.(Math.round(state.volume * 100));
+            }
+          } catch (_) {}
+        }
+        if (els.volumeSlider) els.volumeSlider.value = String(state.muted ? 0 : state.volume);
+        if (els.muteToggleIcon) {
+          els.muteToggleIcon.textContent = state.muted ? 'volume_off' : 'volume_up';
+        }
+      }
+
+      function renderAdFreeNeoBrutalistStage(videoId, modeBadge) {
+        const thumbUrl = videoId ? getUnheardThumbUrl(videoId) : '';
+        const title = els.trackTitleInput.value.trim() || (state.localAudioFile ? state.localAudioFile.name : `YouTube · ${videoId}`);
+        const artist = els.trackArtistInput.value.trim() || (state.localAudioFile ? '0 anuncios · 0 latencia' : 'Audio nativo sin anuncios');
+        els.videoStage.innerHTML = `
+          ${thumbUrl ? `<img src="${thumbUrl}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-20 grayscale" />` : ''}
+          <div class="relative z-10 w-full max-w-md border-[1.5px] border-white bg-black/90 p-4 shadow-[4px_4px_0_#ffffff] text-left flex items-center gap-3.5">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 border-[1.5px] border-white bg-neutral-950 shrink-0 overflow-hidden flex items-center justify-center">
+              ${thumbUrl
+                ? `<img src="${thumbUrl}" alt="" class="w-full h-full object-cover" />`
+                : `<span class="material-symbols-sharp text-[28px] text-white">graphic_eq</span>`}
+            </div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="font-mono-accent text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-white text-black border border-white">
+                  ${escapeHtml(modeBadge)}
+                </span>
+              </div>
+              <p id="adfreeStageTitle" class="font-title text-base sm:text-lg leading-tight text-white truncate">
+                ${escapeHtml(title)}
+              </p>
+              <p id="adfreeStageArtist" class="font-mono-accent text-[11px] text-neutral-300 truncate">
+                ${escapeHtml(artist)}
+              </p>
+            </div>
+          </div>
+        `;
+      }
+
+      function applyCurrentAdFreeStreamCandidate() {
+        const nextUrl = state.streamCandidates[state.streamIndex];
+        if (!nextUrl) return false;
+        els.htmlAudioPlayer.removeAttribute('crossorigin');
+        els.htmlAudioPlayer.src = nextUrl;
+        els.htmlAudioPlayer.volume = state.muted ? 0 : state.volume;
+        els.htmlAudioPlayer.muted = state.muted;
+        els.htmlAudioPlayer.load();
+        if (state.wantAutoPlayOnRecover) {
+          els.htmlAudioPlayer.play().catch((err) => {
+            if (err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) return;
+            if (state.playbackMode === 'adfree') {
+              advanceAdFreeStreamOrFallback(state.loadGen);
+            }
+          });
+        }
+        return true;
+      }
+
+      function advanceAdFreeStreamOrFallback(gen) {
+        if (gen !== state.loadGen || state.playbackMode !== 'adfree' || !state.videoId) return;
+        state.streamIndex += 1;
+        if (state.streamIndex < state.streamCandidates.length) {
+          applyCurrentAdFreeStreamCandidate();
+          return;
+        }
+        const autoPlay = state.wantAutoPlayOnRecover;
+        state.wantAutoPlayOnRecover = false;
+        mountYouTubeFallbackStage(state.videoId, gen, autoPlay);
+      }
+
+      async function mountYouTubeFallbackStage(videoId, gen, autoPlay = false) {
+        if (gen !== state.loadGen || state.videoId !== videoId) return;
+        els.htmlAudioPlayer.pause();
+        els.htmlAudioPlayer.removeAttribute('src');
+
+        const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+        const isHttpOrigin = /^https?:\/\//i.test(window.location.origin || '');
+        if (!isHttpOrigin) {
+          destroyYtPlayer();
+          state.playbackMode = 'clock';
+          state.ytEmbedBlockedReason = 'file_protocol';
+          els.playerSourceNote.textContent = 'FILE:// MODE · Usa servidor local o Audio local';
+          if (els.retryAdFreeBtn) els.retryAdFreeBtn.classList.remove('hidden');
+          renderFallbackCoverStage({
+            videoId,
+            watchUrl,
+            headline: 'Local File Preview (file://)',
+            explanation: 'Abre Unwritten desde GitHub Pages / HTTP o carga un archivo en Audio local.'
+          });
+          renderTransportReadout();
+          return;
+        }
+
+        destroyYtPlayer();
+        state.playbackMode = 'youtube';
+        state.ytEmbedBlockedReason = null;
+        els.playerSourceNote.textContent = 'RESPALDO: YOUTUBE';
+        if (els.retryAdFreeBtn) els.retryAdFreeBtn.classList.remove('hidden');
+
+        const params = new URLSearchParams({
+          enablejsapi: '1',
+          playsinline: '1',
+          rel: '0',
+          modestbranding: '1',
+          autoplay: autoPlay ? '1' : '0',
+          origin: window.location.origin
+        });
+
+        els.videoStage.innerHTML = `
+          <iframe
+            id="ytSyncedIframe"
+            class="w-full h-full border-0"
+            src="https://www.youtube.com/embed/${encodeURIComponent(videoId)}?${params.toString()}"
+            title="YouTube player"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        `;
+
+        const apiLoaded = await ensureYouTubeIframeApi();
+        const iframeEl = document.getElementById('ytSyncedIframe');
+        if (!apiLoaded || !iframeEl || state.videoId !== videoId || gen !== state.loadGen) return;
+
+        ytPlayer = new window.YT.Player(iframeEl, {
+          events: {
+            onReady: () => {
+              if (state.videoId !== videoId || gen !== state.loadGen) return;
+              ytPlayerReady = true;
+              els.playerSourceNote.textContent = 'RESPALDO: YOUTUBE';
+              try {
+                if (state.muted) ytPlayer.mute?.();
+                else ytPlayer.setVolume?.(Math.round(state.volume * 100));
+                const dur = ytPlayer.getDuration();
+                if (Number.isFinite(dur) && dur > 0) {
+                  state.duration = dur;
+                  renderTransportReadout();
+                }
+                if (autoPlay) ytPlayer.playVideo?.();
+              } catch (_) {}
+            },
+            onStateChange: (ev) => {
+              if (state.videoId !== videoId) return;
+              if (ev.data === 1) {
+                syncYtTimeAnchor(performance.now(), true);
+                updateSyncLoopState(true);
+              } else if (ev.data === 2 || ev.data === 0 || ev.data === 5) {
+                syncYtTimeAnchor(performance.now(), true);
+                syncTick();
+                updateSyncLoopState(false);
+              }
+            },
+            onError: (ev) => {
+              if (state.videoId !== videoId) return;
+              const errCode = ev?.data || 153;
+              destroyYtPlayer();
+              state.playbackMode = 'clock';
+              state.ytEmbedBlockedReason = 'yt_error';
+              state.ytErrorCode = errCode;
+              els.playerSourceNote.textContent = `EMBED RESTRICTED (CODE ${errCode})`;
+              renderFallbackCoverStage({
+                videoId,
+                watchUrl,
+                headline: 'Embed bloqueado por el propietario',
+                explanation: `Este video no permite reproducirse en IFrame (Error ${errCode}). Pulsa Reintentar sin anuncios o sube el Audio local.`
+              });
+            }
+          }
+        });
+      }
+
+      async function refreshMonitorStage() {
+        const gen = ++state.loadGen;
+        state.wantAutoPlayOnRecover = false;
+        updateSyncLoopState(false);
+        if (els.retryAdFreeBtn) els.retryAdFreeBtn.classList.add('hidden');
+
+        // Mode 2: Local Audio takes immediate 0-ad, 0-latency priority
         if (state.localAudioUrl && state.localAudioFile) {
           destroyYtPlayer();
           state.playbackMode = 'audio';
+          els.htmlAudioPlayer.removeAttribute('crossorigin');
+          els.htmlAudioPlayer.src = state.localAudioUrl;
+          els.htmlAudioPlayer.volume = state.muted ? 0 : state.volume;
+          els.htmlAudioPlayer.load();
+
           els.playerSourceBar.classList.remove('hidden');
-          els.playerSourceNote.textContent = `LOCAL AUDIO // ${state.localAudioFile.name}`;
-          els.quickLoadAudioSyncBtn.textContent = 'Change Audio';
+          els.playerSourceNote.textContent = `AUDIO LOCAL // ${state.localAudioFile.name}`;
+          els.quickLoadAudioSyncBtn.textContent = 'Cambiar audio';
 
           if (state.videoId) {
             els.openYtExternalLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(state.videoId)}`;
@@ -1799,29 +2863,15 @@
             els.openYtExternalLink.classList.remove('inline-flex');
           }
 
-          const thumbHtml = state.videoId
-            ? `<img src="https://i.ytimg.com/vi/${encodeURIComponent(state.videoId)}/mqdefault.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-20 grayscale" />`
-            : '';
-
-          els.videoStage.innerHTML = `
-            ${thumbHtml}
-            <div class="relative z-10 flex flex-col items-center justify-center p-6 text-center">
-              <div class="w-12 h-12 border-[1.5px] border-white bg-black flex items-center justify-center mb-3 shadow-[3px_3px_0_#ffffff]">
-                <span class="material-symbols-sharp text-[24px] text-white">graphic_eq</span>
-              </div>
-              <p class="font-mono-accent text-xs font-bold max-w-xs truncate text-white">
-                ${escapeHtml(els.trackTitleInput.value.trim() || state.localAudioFile.name)}
-              </p>
-              <p class="font-mono-accent text-[11px] mt-1 text-neutral-400">
-                Local audio ready &amp; synced con la letra
-              </p>
-            </div>
-          `;
+          renderAdFreeNeoBrutalistStage(state.videoId, 'AUDIO LOCAL');
+          updateMediaSessionMetadata();
           return;
         }
 
         if (!state.videoId) {
           destroyYtPlayer();
+          els.htmlAudioPlayer.pause();
+          els.htmlAudioPlayer.removeAttribute('src');
           state.playbackMode = 'clock';
           els.playerSourceBar.classList.add('hidden');
           els.videoStage.innerHTML = `
@@ -1835,105 +2885,42 @@
           return;
         }
 
-        const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(state.videoId)}`;
+        // Mode 1: Ad-Free Native <audio> Stream Queue
+        destroyYtPlayer();
+        els.htmlAudioPlayer.pause();
+        els.htmlAudioPlayer.removeAttribute('src');
+
+        const currentVid = state.videoId;
+        const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(currentVid)}`;
         els.openYtExternalLink.href = watchUrl;
         els.openYtExternalLink.classList.remove('hidden');
         els.openYtExternalLink.classList.add('inline-flex');
         els.playerSourceBar.classList.remove('hidden');
-        els.quickLoadAudioSyncBtn.textContent = 'Local Audio';
+        els.quickLoadAudioSyncBtn.textContent = 'Audio local';
+        els.playerSourceNote.textContent = 'CARGANDO AUDIO SIN ANUNCIOS...';
 
-        const isHttpOrigin = /^https?:\/\//i.test(window.location.origin || '');
+        renderAdFreeNeoBrutalistStage(currentVid, 'CARGANDO AUDIO...');
+        updateMediaSessionMetadata();
 
-        if (!isHttpOrigin) {
-          destroyYtPlayer();
-          state.playbackMode = 'clock';
-          state.ytEmbedBlockedReason = 'file_protocol';
-          els.playerSourceNote.textContent = 'FILE:// MODE · Usa servidor local o sube audio';
+        const resolved = await resolveAdFreeCandidateQueue(currentVid);
+        if (gen !== state.loadGen || state.videoId !== currentVid) return;
 
-          renderFallbackCoverStage({
-            videoId: state.videoId,
-            watchUrl,
-            headline: 'Local File Preview (file://)',
-            explanation: 'YouTube bloquea su reproductor con Error 153 sin servidor HTTP. Ábrelo desde GitHub Pages / Iniciar Unwritten.sh o sube el audio local.'
-          });
-          renderTransportReadout();
-          return;
-        }
-
-        destroyYtPlayer();
-        state.playbackMode = 'youtube';
-        state.ytEmbedBlockedReason = null;
-        els.playerSourceNote.textContent = 'CONNECTING YOUTUBE PLAYER...';
-
-        const params = new URLSearchParams({
-          enablejsapi: '1',
-          playsinline: '1',
-          rel: '0',
-          modestbranding: '1',
-          origin: window.location.origin
-        });
-
-        els.videoStage.innerHTML = `
-          <iframe
-            id="ytSyncedIframe"
-            class="w-full h-full border-0"
-            src="https://www.youtube.com/embed/${encodeURIComponent(state.videoId)}?${params.toString()}"
-            title="YouTube player"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen
-          ></iframe>
-        `;
-
-        const apiLoaded = await ensureYouTubeIframeApi();
-        const currentVid = state.videoId;
-        const iframeEl = document.getElementById('ytSyncedIframe');
-        if (!apiLoaded || !iframeEl || state.videoId !== currentVid) {
-          els.playerSourceNote.textContent = 'YOUTUBE PLAYER LOADED';
-          return;
-        }
-
-        ytPlayer = new window.YT.Player(iframeEl, {
-          events: {
-            onReady: () => {
-              if (state.videoId !== currentVid) return;
-              ytPlayerReady = true;
-              els.playerSourceNote.textContent = 'YOUTUBE LIVE SYNC // ACTIVE';
-              try {
-                const dur = ytPlayer.getDuration();
-                if (Number.isFinite(dur) && dur > 0) {
-                  state.duration = dur;
-                  renderTransportReadout();
-                }
-              } catch (_) {}
-            },
-            onStateChange: (ev) => {
-              if (state.videoId !== currentVid) return;
-              if (ev.data === 1) {
-                updateSyncLoopState(true);
-              } else if (ev.data === 2 || ev.data === 0 || ev.data === 5) {
-                syncTick();
-                updateSyncLoopState(false);
-              }
-            },
-            onError: (ev) => {
-              if (state.videoId !== currentVid) return;
-              const errCode = ev?.data || 153;
-              destroyYtPlayer();
-              state.playbackMode = 'clock';
-              state.ytEmbedBlockedReason = 'yt_error';
-              state.ytErrorCode = errCode;
-              els.playerSourceNote.textContent = `EMBED RESTRICTED (CODE ${errCode})`;
-
-              renderFallbackCoverStage({
-                videoId: currentVid,
-                watchUrl,
-                headline: 'Embed bloqueado por el propietario',
-                explanation: `Este video no permite reproducirse fuera de YouTube (Error ${errCode}). Sube el archivo de audio local para sincronizar con precisión o escúchalo en YouTube.`
-              });
-            }
+        if (resolved.urls.length > 0) {
+          state.playbackMode = 'adfree';
+          state.streamCandidates = resolved.urls;
+          state.streamIndex = 0;
+          if (resolved.duration > 0) {
+            state.duration = resolved.duration;
+            renderTransportReadout();
           }
-        });
+          els.playerSourceNote.textContent = 'SIN ANUNCIOS';
+          renderAdFreeNeoBrutalistStage(currentVid, 'SIN ANUNCIOS');
+          applyCurrentAdFreeStreamCandidate();
+          return;
+        }
+
+        // Mode 3: Automatic YouTube IFrame Fallback if all ad-free instances fail
+        await mountYouTubeFallbackStage(currentVid, gen, false);
       }
 
       function renderFallbackCoverStage({ videoId, watchUrl, headline, explanation }) {
@@ -2098,9 +3085,19 @@
        * 2) Normal space-separated word tags: <01:10.99> o <01:11.31> al
        * 3) Closing verse timestamp at the end of every verse: ... <01:13.11> importarme <01:13.90>
        */
-      function extractWordsFromTaggedBody(bodyAfterLineTags, currentOffset) {
+      function extractWordsFromTaggedBody(bodyAfterLineTags, currentOffset, fallbackFirstTime = null) {
         const tagPattern = /<(\d{1,3}:\d{1,2}(?:[.,:]\d{1,3})?)>([^<\[]*)/g;
         const rawPieces = [];
+        const firstTagIdx = bodyAfterLineTags.search(/<\d{1,3}:\d{1,2}(?:[.,:]\d{1,3})?>/);
+        if (firstTagIdx > 0 && typeof fallbackFirstTime === 'number') {
+          const leading = bodyAfterLineTags.slice(0, firstTagIdx);
+          if (leading.trim()) {
+            rawPieces.push({
+              baseTime: round2(fallbackFirstTime - currentOffset),
+              rawText: leading
+            });
+          }
+        }
         let m;
         while ((m = tagPattern.exec(bodyAfterLineTags)) !== null) {
           const t = parseTime(m[1]);
@@ -2191,8 +3188,27 @@
           return;
         }
 
-        // Normalize missing newlines if AI placed multiple [mm:ss.xx] verses on one line
-        cleaned = cleaned.replace(/([^\r\n\[\]])\s*(\[\d{1,3}:\d{1,2}(?:[.,:]\d{1,3})?\])/g, '$1\n$2');
+        // Convert inline bracket word-by-word lines ([00:12.00]Word1 [00:12.45]Word2) into <mm:ss.xx> tags,
+        // while still splitting multi-verse lines if AI placed multiple full verses on one line.
+        cleaned = cleaned
+          .split(/\r?\n/)
+          .map((ln) => {
+            if (!/<\d{1,3}:\d{1,2}/.test(ln)) {
+              const inlineMatches = [...ln.matchAll(/\[(\d{1,3}:\d{1,2}(?:[.,:]\d{1,3})?)\]([^\[\]]*)/g)];
+              const withText = inlineMatches.filter((x) => x[2].trim().length > 0);
+              if (withText.length >= 2) {
+                const avgWords =
+                  withText.reduce((sum, x) => sum + x[2].trim().split(/\s+/).length, 0) / withText.length;
+                if (avgWords <= 2.5) {
+                  const firstTs = inlineMatches[0][1];
+                  const converted = inlineMatches.map((x) => `<${x[1]}>${x[2]}`).join('');
+                  return `[${firstTs}] ${converted}`;
+                }
+              }
+            }
+            return ln.replace(/([^\r\n\[\]])\s*(\[\d{1,3}:\d{1,2}(?:[.,:]\d{1,3})?\])/g, '$1\n$2');
+          })
+          .join('\n');
 
         const currentOffset = resetOffset ? 0 : state.offsetSeconds;
         const parsed = [];
@@ -2232,7 +3248,7 @@
           let extractedWords = [];
           let trailingEndTime = null;
           if (/<\d{1,3}:\d{1,2}/.test(bodyAfterLineTags)) {
-            const res = extractWordsFromTaggedBody(bodyAfterLineTags, currentOffset);
+            const res = extractWordsFromTaggedBody(bodyAfterLineTags, currentOffset, lineTimestamps[0] ?? null);
             extractedWords = res.words;
             trailingEndTime = res.trailingEndTime;
           }
@@ -2521,7 +3537,7 @@
         const verseFinished = state.currentTime >= verseEnd;
 
         if (words.length >= 1 && (Array.isArray(currentLine.words) || state.profile === 'wordsync')) {
-          // Flatten atomic timed segments while keeping word boundaries intact (zero spaces inside stretched words!)
+          // Flatten atomic timed segments with 60fps Unheard Lyrics --p sweep!
           const flatSegs = [];
           words.forEach((w, wIdx) => {
             if (Array.isArray(w.segments) && w.segments.length > 1) {
@@ -2531,33 +3547,30 @@
             }
           });
 
-          let activeFlatIdx = -1;
-          if (verseFinished) {
-            activeFlatIdx = flatSegs.length; // All segments already sung!
-          } else {
-            for (let k = 0; k < flatSegs.length; k++) {
-              if (state.currentTime + 0.03 >= flatSegs[k].time) activeFlatIdx = k;
-              else break;
+          const segStates = flatSegs.map((seg, k) => {
+            const endT = k + 1 < flatSegs.length ? flatSegs[k + 1].time : verseEnd;
+            const span = Math.max(0.08, endT - seg.time);
+            if (verseFinished || state.currentTime >= endT) {
+              return { cls: 'is-word-sung', pct: 100 };
             }
-          }
+            if (state.currentTime < seg.time) {
+              return { cls: 'is-word-future', pct: 0 };
+            }
+            const pct = Math.min(100, Math.max(0, ((state.currentTime - seg.time) / span) * 100));
+            return { cls: 'is-word-active', pct };
+          });
 
           let cursor = 0;
           const wordSpansHtml = words.map((w) => {
             if (Array.isArray(w.segments) && w.segments.length > 1) {
               const inner = w.segments.map((s) => {
-                const flatIdx = cursor++;
-                let cls = 'karaoke-seg-upcoming';
-                if (flatIdx < activeFlatIdx) cls = 'karaoke-seg-sung';
-                else if (flatIdx === activeFlatIdx) cls = 'karaoke-seg-current';
-                return `<span class="karaoke-seg ${cls}">${escapeHtml(s.text)}</span>`;
+                const st = segStates[cursor++];
+                return `<span class="unheard-word ${st.cls}" data-seek-sec="${s.time}"><span class="unheard-word__text" style="--p:${st.pct.toFixed(1)}%">${escapeHtml(s.text)}</span></span>`;
               }).join('');
               return `<span class="inline-block">${inner}</span>`;
             } else {
-              const flatIdx = cursor++;
-              let cls = 'karaoke-seg-upcoming';
-              if (flatIdx < activeFlatIdx) cls = 'karaoke-seg-sung';
-              else if (flatIdx === activeFlatIdx) cls = 'karaoke-seg-current';
-              return `<span class="karaoke-seg ${cls}">${escapeHtml(w.text)}</span>`;
+              const st = segStates[cursor++];
+              return `<span class="unheard-word ${st.cls}" data-seek-sec="${w.time}"><span class="unheard-word__text" style="--p:${st.pct.toFixed(1)}%">${escapeHtml(w.text)}</span></span>`;
             }
           }).join(' ');
 
@@ -3017,8 +4030,182 @@
         els.resyncLyricsBtn.disabled = state.isAiBusy || (!hasVisualLyrics && !hasRawText);
       }
 
+      let readerLineNodes = [];
+      let lastReaderActiveIdx = -1;
+
+      function renderUnheardReaderLyrics() {
+        if (!els.readerLyricsContainer) return;
+        els.readerLyricsContainer.innerHTML = '';
+        els.readerLyricsContainer.classList.toggle('hide-timestamps', !state.readerShowTimes);
+        readerLineNodes = [];
+        lastReaderActiveIdx = -1;
+
+        if (!state.lyrics.length) {
+          const empty = document.createElement('div');
+          empty.className = 'flex flex-col items-center justify-center py-20 px-6 text-center';
+          empty.innerHTML = `
+            <span class="material-symbols-sharp text-[34px] text-white/80 mb-3">lyrics</span>
+            <p class="font-mono-accent text-sm font-bold text-white">Sin letra cargada</p>
+            <p class="text-xs mt-1.5 max-w-sm leading-relaxed text-neutral-400">
+              Transcribe una pista con IA o pega tu código .LRC para disfrutar el visor word-by-word a 60fps.
+            </p>
+          `;
+          els.readerLyricsContainer.appendChild(empty);
+          return;
+        }
+
+        const useWordByWord = PROFILES[state.profile].mode !== 'plain';
+        const frag = document.createDocumentFragment();
+
+        state.lyrics.forEach((line, idx) => {
+          const nextLine = state.lyrics[idx + 1];
+          const lineStart = effectiveTime(line.baseTime);
+          const words = useWordByWord ? getEffectiveWordsForLine(line, nextLine) : [];
+          const verseEnd = getEffectiveVerseEndTime(line, nextLine, words);
+          const hasWords = useWordByWord && words.length > 0 && (Array.isArray(line.words) || state.profile === 'wordsync');
+
+          const row = document.createElement('div');
+          row.className = `unheard-line${hasWords ? ' is-word-line' : ''}`;
+          row.addEventListener('click', (ev) => {
+            const wordTarget = ev.target.closest('[data-word-seek]');
+            if (wordTarget) {
+              ev.stopPropagation();
+              seekPlaybackTo(parseFloat(wordTarget.dataset.wordSeek) || lineStart, { autoPlay: true });
+              return;
+            }
+            seekPlaybackTo(lineStart, { autoPlay: true });
+          });
+
+          const timeEl = document.createElement('span');
+          timeEl.className = 'unheard-line__time';
+          timeEl.textContent = `[${formatLrcTime(lineStart)}]`;
+
+          const textEl = document.createElement('div');
+          textEl.className = 'unheard-line__text';
+
+          const segMeta = [];
+          if (hasWords) {
+            const flat = [];
+            words.forEach((w) => {
+              if (Array.isArray(w.segments) && w.segments.length > 1) {
+                w.segments.forEach((s) => flat.push({ time: s.time, text: s.text, glued: true }));
+                flat[flat.length - 1].endOfGlued = true;
+              } else {
+                flat.push({ time: w.time, text: w.text, glued: false });
+              }
+            });
+
+            let glueBox = null;
+            flat.forEach((seg, k) => {
+              const endTime = k + 1 < flat.length ? flat[k + 1].time : verseEnd;
+              const wordWrap = document.createElement('span');
+              wordWrap.className = 'unheard-word is-word-future';
+              wordWrap.dataset.wordSeek = String(seg.time);
+
+              const inner = document.createElement('span');
+              inner.className = 'unheard-word__text';
+              inner.textContent = seg.text;
+              wordWrap.appendChild(inner);
+
+              if (seg.glued) {
+                if (!glueBox) {
+                  glueBox = document.createElement('span');
+                  glueBox.className = 'inline-block';
+                }
+                glueBox.appendChild(wordWrap);
+                if (seg.endOfGlued) {
+                  textEl.appendChild(glueBox);
+                  glueBox = null;
+                  if (k < flat.length - 1) textEl.appendChild(document.createTextNode(' '));
+                }
+              } else {
+                textEl.appendChild(wordWrap);
+                if (k < flat.length - 1) textEl.appendChild(document.createTextNode(' '));
+              }
+
+              segMeta.push({ el: wordWrap, inner, start: seg.time, end: Math.max(seg.time + 0.08, endTime) });
+            });
+          } else {
+            textEl.textContent = line.text || '• • •';
+          }
+
+          row.appendChild(timeEl);
+          row.appendChild(textEl);
+          frag.appendChild(row);
+
+          readerLineNodes.push({ el: row, start: lineStart, end: verseEnd, segs: segMeta });
+        });
+
+        els.readerLyricsContainer.appendChild(frag);
+        updateUnheardReaderFrame(state.currentTime, false);
+      }
+
+      function updateUnheardReaderFrame(timeSec, allowAutoScroll = true) {
+        if (state.viewMode !== 'reader' || !readerLineNodes.length || !els.readerLyricsContainer) return;
+        const activeIdx = getActiveLineIndex(timeSec);
+        const hasActive = activeIdx !== -1 && (state.isPlaying || timeSec > 0);
+        els.readerLyricsContainer.classList.toggle('has-active-line', hasActive);
+
+        readerLineNodes.forEach((node, idx) => {
+          const isCurrent = idx === activeIdx && hasActive;
+          const dist = Math.abs(idx - activeIdx);
+          node.el.classList.toggle('is-active', isCurrent);
+          node.el.classList.toggle('is-near', hasActive && !isCurrent && dist <= 2);
+          node.el.classList.toggle('is-far', hasActive && !isCurrent && dist > 2);
+
+          if (node.segs.length) {
+            if (activeIdx === -1 || idx > activeIdx) {
+              node.segs.forEach((s) => {
+                if (!s.el.classList.contains('is-word-future')) {
+                  s.el.className = 'unheard-word is-word-future';
+                  s.inner.style.setProperty('--p', '0%');
+                }
+              });
+            } else if (idx < activeIdx || timeSec >= node.end) {
+              node.segs.forEach((s) => {
+                if (!s.el.classList.contains('is-word-sung')) {
+                  s.el.className = 'unheard-word is-word-sung';
+                  s.inner.style.setProperty('--p', '100%');
+                }
+              });
+            } else {
+              node.segs.forEach((s) => {
+                if (timeSec >= s.end) {
+                  s.el.className = 'unheard-word is-word-sung';
+                  s.inner.style.setProperty('--p', '100%');
+                } else if (timeSec < s.start) {
+                  s.el.className = 'unheard-word is-word-future';
+                  s.inner.style.setProperty('--p', '0%');
+                } else {
+                  const pct = Math.min(100, Math.max(0, ((timeSec - s.start) / (s.end - s.start)) * 100));
+                  s.el.className = 'unheard-word is-word-active';
+                  s.inner.style.setProperty('--p', `${pct.toFixed(1)}%`);
+                }
+              });
+            }
+          }
+        });
+
+        if (
+          allowAutoScroll &&
+          state.isPlaying &&
+          activeIdx !== -1 &&
+          activeIdx !== lastReaderActiveIdx &&
+          performance.now() > state.readerUserScrollUntil
+        ) {
+          lastReaderActiveIdx = activeIdx;
+          const activeEl = readerLineNodes[activeIdx]?.el;
+          if (activeEl) {
+            const container = els.readerLyricsContainer;
+            const targetTop = activeEl.offsetTop - container.clientHeight * 0.42 + activeEl.offsetHeight * 0.5;
+            container.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+          }
+        }
+      }
+
       function refreshAllLyricViews(focusOpts) {
         renderVisualLyrics(focusOpts);
+        if (state.viewMode === 'reader') renderUnheardReaderLyrics();
         els.rawLyricsTextarea.value = buildExportText();
         renderTransportReadout();
         updateKaraokeMonitor();
@@ -3028,15 +4215,22 @@
       function setViewMode(mode) {
         state.viewMode = mode;
         const isVisual = mode === 'visual';
+        const isReader = mode === 'reader';
+        const isRaw = mode === 'raw';
+
         els.tabVisualBtn.classList.toggle('is-active', isVisual);
-        els.tabRawBtn.classList.toggle('is-active', !isVisual);
+        if (els.tabReaderBtn) els.tabReaderBtn.classList.toggle('is-active', isReader);
+        els.tabRawBtn.classList.toggle('is-active', isRaw);
+
+        els.visualLyricsContainer.classList.toggle('hidden', !isVisual);
+        if (els.readerLyricsWrapper) els.readerLyricsWrapper.classList.toggle('hidden', !isReader);
+        els.rawEditorWrapper.classList.toggle('hidden', !isRaw);
+
         if (isVisual) {
-          els.visualLyricsContainer.classList.remove('hidden');
-          els.rawEditorWrapper.classList.add('hidden');
           renderVisualLyrics();
+        } else if (isReader) {
+          renderUnheardReaderLyrics();
         } else {
-          els.visualLyricsContainer.classList.add('hidden');
-          els.rawEditorWrapper.classList.remove('hidden');
           els.rawLyricsTextarea.value = buildExportText();
         }
       }
@@ -3988,17 +5182,56 @@
       els.htmlAudioPlayer.addEventListener('pause', () => updateSyncLoopState(false));
       els.htmlAudioPlayer.addEventListener('ended', () => {
         state.currentTime = 0;
+        state.wantAutoPlayOnRecover = false;
         updateSyncLoopState(false);
         renderTransportReadout();
       });
+      // Never drop to YouTube on waiting/stalled; only advance candidate stream on genuine media error
+      els.htmlAudioPlayer.addEventListener('error', () => {
+        if (state.playbackMode !== 'adfree' || !state.videoId || !els.htmlAudioPlayer.getAttribute('src')) {
+          return;
+        }
+        advanceAdFreeStreamOrFallback(state.loadGen);
+      });
+
+      if (els.retryAdFreeBtn) {
+        els.retryAdFreeBtn.addEventListener('click', () => {
+          if (state.videoId) refreshMonitorStage();
+        });
+      }
+
+      if (els.muteToggleBtn) {
+        els.muteToggleBtn.addEventListener('click', togglePlayerMute);
+      }
+      if (els.volumeSlider) {
+        els.volumeSlider.addEventListener('input', (e) => {
+          setPlayerVolume(parseFloat(e.target.value) || 0);
+        });
+      }
+      if (els.shaderToggleBtn) {
+        els.shaderToggleBtn.addEventListener('click', () => {
+          const on = ambientShader.toggle();
+          showToast(on ? 'Shader ambient activado' : 'Shader ambient apagado', 'blur_on');
+        });
+      }
+      if (els.previewCurrentLine) {
+        els.previewCurrentLine.addEventListener('click', (e) => {
+          const wEl = e.target.closest('[data-seek-sec]');
+          if (wEl) {
+            seekPlaybackTo(parseFloat(wEl.dataset.seekSec) || 0, { autoPlay: true });
+          }
+        });
+      }
 
       els.trackTitleInput.addEventListener('input', () => {
         state.titleAutoFilled = !els.trackTitleInput.value.trim();
         if (state.includeMetadataHeaders) els.rawLyricsTextarea.value = buildExportText();
+        updateMediaSessionMetadata();
       });
       els.trackArtistInput.addEventListener('input', () => {
         state.artistAutoFilled = !els.trackArtistInput.value.trim();
         if (state.includeMetadataHeaders) els.rawLyricsTextarea.value = buildExportText();
+        updateMediaSessionMetadata();
       });
 
       els.generateBtn.addEventListener('click', handleGenerate);
@@ -4023,7 +5256,33 @@
         }
         setViewMode('visual');
       });
+      if (els.tabReaderBtn) {
+        els.tabReaderBtn.addEventListener('click', () => {
+          if (state.viewMode === 'raw' && PROFILES[state.profile].mode !== 'plain') {
+            parseRawLrcIntoState(els.rawLyricsTextarea.value);
+          }
+          setViewMode('reader');
+        });
+      }
       els.tabRawBtn.addEventListener('click', () => setViewMode('raw'));
+
+      if (els.readerTimesToggleBtn) {
+        els.readerTimesToggleBtn.addEventListener('click', () => {
+          state.readerShowTimes = !state.readerShowTimes;
+          els.readerTimesToggleBtn.textContent = state.readerShowTimes ? 'Tiempos: ON' : 'Tiempos: OFF';
+          if (els.readerLyricsContainer) {
+            els.readerLyricsContainer.classList.toggle('hide-timestamps', !state.readerShowTimes);
+          }
+        });
+      }
+
+      if (els.readerLyricsContainer) {
+        const pauseReaderAutoScroll = () => {
+          state.readerUserScrollUntil = performance.now() + 3000;
+        };
+        els.readerLyricsContainer.addEventListener('wheel', pauseReaderAutoScroll, { passive: true });
+        els.readerLyricsContainer.addEventListener('touchmove', pauseReaderAutoScroll, { passive: true });
+      }
 
       els.rawLyricsTextarea.addEventListener('input', () => {
         updateResyncBtnState();
@@ -4105,6 +5364,8 @@
       // -----------------------------------------------------------------------
       // 11. INITIALIZATION
       // -----------------------------------------------------------------------
+      setupMediaSessionBindings();
+      ambientShader.refreshUi();
       updateApiStatusIndicators();
       renderMetadataToggleUI();
       setOffsetSeconds(0, { skipRender: true });
